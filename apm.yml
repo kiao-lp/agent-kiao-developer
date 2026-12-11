@@ -1,0 +1,14 @@
+name: agent-kiao-developer
+version: 0.0.0
+description: Develops KIAO and maintains its repository documentation and agentic resources.
+targets:
+  - codex
+  - claude
+dependencies:
+  apm:
+    - git: https://github.com/kiao-lp/agent-developer.git
+      ref: v1.0.0
+    - alias: file-actions
+      path: ./.apm/resources/skill-file-actions
+    - alias: verify
+      path: ./.apm/resources/skill-verify
