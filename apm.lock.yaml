@@ -4,6 +4,72 @@ manifest_targets:
 - claude
 - codex
 dependencies:
+- repo_url: _local/skill-file-actions
+  alias: file-actions
+  name: file-actions
+  version: 1.1.0
+  package_type: hybrid
+  deployed_files:
+  - .agents/skills/file-actions
+  - .agents/skills/file-actions/.gitignore
+  - .agents/skills/file-actions/SKILL.md
+  - .agents/skills/file-actions/apm.yml
+  - .agents/skills/file-actions/references/contract.md
+  - .agents/skills/file-actions/references/design.assets/01-plantuml.svg
+  - .agents/skills/file-actions/references/design.md
+  - .claude/skills/file-actions
+  - .claude/skills/file-actions/.gitignore
+  - .claude/skills/file-actions/SKILL.md
+  - .claude/skills/file-actions/apm.yml
+  - .claude/skills/file-actions/references/contract.md
+  - .claude/skills/file-actions/references/design.assets/01-plantuml.svg
+  - .claude/skills/file-actions/references/design.md
+  deployed_file_hashes:
+    .agents/skills/file-actions/.gitignore: sha256:c4e17916dd7cf7e97c9276786424a82f22142f3624949e7eaa11158881ae3ee3
+    .agents/skills/file-actions/SKILL.md: sha256:ba272694078bcc284afa996600811009eb6d67cfb876a0607ae21ac41df1b43b
+    .agents/skills/file-actions/apm.yml: sha256:a2e1329dd4e25e008bbb5341d32468df2071f423aea47c7668c5453c51a0388d
+    .agents/skills/file-actions/references/contract.md: sha256:8dea16e09370f6e41a75baacee88b6d2a0e00d301e4dad5d2bc32acb3bfbc821
+    .agents/skills/file-actions/references/design.assets/01-plantuml.svg: sha256:5490adc643fcafaa02c304548802118f79a56b21e5db16978aba412e837c4a77
+    .agents/skills/file-actions/references/design.md: sha256:a3700b42841d83313037cead5db0294294dbb165cf1390ec6a0bc0ada4d6cbb7
+    .claude/skills/file-actions/.gitignore: sha256:c4e17916dd7cf7e97c9276786424a82f22142f3624949e7eaa11158881ae3ee3
+    .claude/skills/file-actions/SKILL.md: sha256:ba272694078bcc284afa996600811009eb6d67cfb876a0607ae21ac41df1b43b
+    .claude/skills/file-actions/apm.yml: sha256:a2e1329dd4e25e008bbb5341d32468df2071f423aea47c7668c5453c51a0388d
+    .claude/skills/file-actions/references/contract.md: sha256:8dea16e09370f6e41a75baacee88b6d2a0e00d301e4dad5d2bc32acb3bfbc821
+    .claude/skills/file-actions/references/design.assets/01-plantuml.svg: sha256:5490adc643fcafaa02c304548802118f79a56b21e5db16978aba412e837c4a77
+    .claude/skills/file-actions/references/design.md: sha256:a3700b42841d83313037cead5db0294294dbb165cf1390ec6a0bc0ada4d6cbb7
+  source: local
+  local_path: ./.apm/resources/skill-file-actions
+  content_hash: sha256:89eb6e241182407c896ff713bffe02dff9d98c92bc3fcd63be10a0b7ed9c98d6
+  package_targets:
+  - claude
+  - codex
+- repo_url: _local/skill-verify
+  alias: verify
+  name: verify
+  version: 1.1.0
+  package_type: hybrid
+  deployed_files:
+  - .agents/skills/verify
+  - .agents/skills/verify/.gitignore
+  - .agents/skills/verify/SKILL.md
+  - .agents/skills/verify/apm.yml
+  - .claude/skills/verify
+  - .claude/skills/verify/.gitignore
+  - .claude/skills/verify/SKILL.md
+  - .claude/skills/verify/apm.yml
+  deployed_file_hashes:
+    .agents/skills/verify/.gitignore: sha256:c4e17916dd7cf7e97c9276786424a82f22142f3624949e7eaa11158881ae3ee3
+    .agents/skills/verify/SKILL.md: sha256:08b93a2557b1837851c8bae2abc3922973d4a5df8209d6655d0af858f18033b1
+    .agents/skills/verify/apm.yml: sha256:9eb132356fec4ff089a2b19cbb7a303b3aafb5c2dac3c670a316ba88346494d1
+    .claude/skills/verify/.gitignore: sha256:c4e17916dd7cf7e97c9276786424a82f22142f3624949e7eaa11158881ae3ee3
+    .claude/skills/verify/SKILL.md: sha256:08b93a2557b1837851c8bae2abc3922973d4a5df8209d6655d0af858f18033b1
+    .claude/skills/verify/apm.yml: sha256:9eb132356fec4ff089a2b19cbb7a303b3aafb5c2dac3c670a316ba88346494d1
+  source: local
+  local_path: ./.apm/resources/skill-verify
+  content_hash: sha256:7a6fbc316ea7b117f825a35c2aa92774f730cb762294775b49575b947d776433
+  package_targets:
+  - claude
+  - codex
 - repo_url: kiao-lp/agent-developer
   name: agent-developer
   host: github.com
@@ -86,72 +152,6 @@ dependencies:
     .claude/skills/kiao-hybridflow-development/references/turn-replies.md: sha256:830c6da53e18d4e8933bdbafd2b7fcfa779aa964359db411384415e6cfa574a7
     .codex/agents/agent-developer.toml: sha256:18f4c1af2f5e9732f2058d50162dc23d9aa4a1d8abdcfbdc40a01e6662d8f34a
   content_hash: sha256:be593059a805e2f4ddc020f83429b848ccbe42076dfdff2a12cbb779d5bc6f45
-  package_targets:
-  - claude
-  - codex
-- repo_url: kiao-lp/skill-file-actions
-  alias: file-actions
-  name: file-actions
-  host: github.com
-  resolved_commit: 8e30c12429f7665eff2ae383843b206e2c774d72
-  version: 1.1.0
-  package_type: hybrid
-  deployed_files:
-  - .agents/skills/file-actions
-  - .agents/skills/file-actions/.gitignore
-  - .agents/skills/file-actions/SKILL.md
-  - .agents/skills/file-actions/apm.yml
-  - .agents/skills/file-actions/references/contract.md
-  - .agents/skills/file-actions/references/design.assets/01-plantuml.svg
-  - .agents/skills/file-actions/references/design.md
-  - .claude/skills/file-actions
-  - .claude/skills/file-actions/.gitignore
-  - .claude/skills/file-actions/SKILL.md
-  - .claude/skills/file-actions/apm.yml
-  - .claude/skills/file-actions/references/contract.md
-  - .claude/skills/file-actions/references/design.assets/01-plantuml.svg
-  - .claude/skills/file-actions/references/design.md
-  deployed_file_hashes:
-    .agents/skills/file-actions/.gitignore: sha256:c4e17916dd7cf7e97c9276786424a82f22142f3624949e7eaa11158881ae3ee3
-    .agents/skills/file-actions/SKILL.md: sha256:ba272694078bcc284afa996600811009eb6d67cfb876a0607ae21ac41df1b43b
-    .agents/skills/file-actions/apm.yml: sha256:a2e1329dd4e25e008bbb5341d32468df2071f423aea47c7668c5453c51a0388d
-    .agents/skills/file-actions/references/contract.md: sha256:8dea16e09370f6e41a75baacee88b6d2a0e00d301e4dad5d2bc32acb3bfbc821
-    .agents/skills/file-actions/references/design.assets/01-plantuml.svg: sha256:5490adc643fcafaa02c304548802118f79a56b21e5db16978aba412e837c4a77
-    .agents/skills/file-actions/references/design.md: sha256:a3700b42841d83313037cead5db0294294dbb165cf1390ec6a0bc0ada4d6cbb7
-    .claude/skills/file-actions/.gitignore: sha256:c4e17916dd7cf7e97c9276786424a82f22142f3624949e7eaa11158881ae3ee3
-    .claude/skills/file-actions/SKILL.md: sha256:ba272694078bcc284afa996600811009eb6d67cfb876a0607ae21ac41df1b43b
-    .claude/skills/file-actions/apm.yml: sha256:a2e1329dd4e25e008bbb5341d32468df2071f423aea47c7668c5453c51a0388d
-    .claude/skills/file-actions/references/contract.md: sha256:8dea16e09370f6e41a75baacee88b6d2a0e00d301e4dad5d2bc32acb3bfbc821
-    .claude/skills/file-actions/references/design.assets/01-plantuml.svg: sha256:5490adc643fcafaa02c304548802118f79a56b21e5db16978aba412e837c4a77
-    .claude/skills/file-actions/references/design.md: sha256:a3700b42841d83313037cead5db0294294dbb165cf1390ec6a0bc0ada4d6cbb7
-  content_hash: sha256:89eb6e241182407c896ff713bffe02dff9d98c92bc3fcd63be10a0b7ed9c98d6
-  package_targets:
-  - claude
-  - codex
-- repo_url: kiao-lp/skill-verify
-  alias: verify
-  name: verify
-  host: github.com
-  resolved_commit: 501a0d8c2fb4e70eb8d8dfba2dde79037cb393a9
-  version: 1.1.0
-  package_type: hybrid
-  deployed_files:
-  - .agents/skills/verify
-  - .agents/skills/verify/.gitignore
-  - .agents/skills/verify/SKILL.md
-  - .agents/skills/verify/apm.yml
-  - .claude/skills/verify
-  - .claude/skills/verify/.gitignore
-  - .claude/skills/verify/SKILL.md
-  - .claude/skills/verify/apm.yml
-  deployed_file_hashes:
-    .agents/skills/verify/.gitignore: sha256:c4e17916dd7cf7e97c9276786424a82f22142f3624949e7eaa11158881ae3ee3
-    .agents/skills/verify/SKILL.md: sha256:08b93a2557b1837851c8bae2abc3922973d4a5df8209d6655d0af858f18033b1
-    .agents/skills/verify/apm.yml: sha256:9eb132356fec4ff089a2b19cbb7a303b3aafb5c2dac3c670a316ba88346494d1
-    .claude/skills/verify/.gitignore: sha256:c4e17916dd7cf7e97c9276786424a82f22142f3624949e7eaa11158881ae3ee3
-    .claude/skills/verify/SKILL.md: sha256:08b93a2557b1837851c8bae2abc3922973d4a5df8209d6655d0af858f18033b1
-    .claude/skills/verify/apm.yml: sha256:9eb132356fec4ff089a2b19cbb7a303b3aafb5c2dac3c670a316ba88346494d1
-  content_hash: sha256:7a6fbc316ea7b117f825a35c2aa92774f730cb762294775b49575b947d776433
   package_targets:
   - claude
   - codex
@@ -838,8 +838,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - kiao-lp/skill-file-actions
-  active_owner: kiao-lp/skill-file-actions
+  - ./.apm/resources/skill-file-actions
+  active_owner: ./.apm/resources/skill-file-actions
   content_hash: null
 - kind: project-relative
   target: claude
@@ -847,8 +847,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - kiao-lp/skill-file-actions
-  active_owner: kiao-lp/skill-file-actions
+  - ./.apm/resources/skill-file-actions
+  active_owner: ./.apm/resources/skill-file-actions
   content_hash: sha256:c4e17916dd7cf7e97c9276786424a82f22142f3624949e7eaa11158881ae3ee3
 - kind: project-relative
   target: claude
@@ -856,8 +856,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - kiao-lp/skill-file-actions
-  active_owner: kiao-lp/skill-file-actions
+  - ./.apm/resources/skill-file-actions
+  active_owner: ./.apm/resources/skill-file-actions
   content_hash: sha256:ba272694078bcc284afa996600811009eb6d67cfb876a0607ae21ac41df1b43b
 - kind: project-relative
   target: claude
@@ -865,8 +865,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - kiao-lp/skill-file-actions
-  active_owner: kiao-lp/skill-file-actions
+  - ./.apm/resources/skill-file-actions
+  active_owner: ./.apm/resources/skill-file-actions
   content_hash: sha256:a2e1329dd4e25e008bbb5341d32468df2071f423aea47c7668c5453c51a0388d
 - kind: project-relative
   target: claude
@@ -874,8 +874,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - kiao-lp/skill-file-actions
-  active_owner: kiao-lp/skill-file-actions
+  - ./.apm/resources/skill-file-actions
+  active_owner: ./.apm/resources/skill-file-actions
   content_hash: sha256:8dea16e09370f6e41a75baacee88b6d2a0e00d301e4dad5d2bc32acb3bfbc821
 - kind: project-relative
   target: claude
@@ -883,8 +883,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - kiao-lp/skill-file-actions
-  active_owner: kiao-lp/skill-file-actions
+  - ./.apm/resources/skill-file-actions
+  active_owner: ./.apm/resources/skill-file-actions
   content_hash: sha256:5490adc643fcafaa02c304548802118f79a56b21e5db16978aba412e837c4a77
 - kind: project-relative
   target: claude
@@ -892,8 +892,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - kiao-lp/skill-file-actions
-  active_owner: kiao-lp/skill-file-actions
+  - ./.apm/resources/skill-file-actions
+  active_owner: ./.apm/resources/skill-file-actions
   content_hash: sha256:a3700b42841d83313037cead5db0294294dbb165cf1390ec6a0bc0ada4d6cbb7
 - kind: project-relative
   target: claude
@@ -1819,8 +1819,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - kiao-lp/skill-verify
-  active_owner: kiao-lp/skill-verify
+  - ./.apm/resources/skill-verify
+  active_owner: ./.apm/resources/skill-verify
   content_hash: null
 - kind: project-relative
   target: claude
@@ -1828,8 +1828,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - kiao-lp/skill-verify
-  active_owner: kiao-lp/skill-verify
+  - ./.apm/resources/skill-verify
+  active_owner: ./.apm/resources/skill-verify
   content_hash: sha256:c4e17916dd7cf7e97c9276786424a82f22142f3624949e7eaa11158881ae3ee3
 - kind: project-relative
   target: claude
@@ -1837,8 +1837,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - kiao-lp/skill-verify
-  active_owner: kiao-lp/skill-verify
+  - ./.apm/resources/skill-verify
+  active_owner: ./.apm/resources/skill-verify
   content_hash: sha256:08b93a2557b1837851c8bae2abc3922973d4a5df8209d6655d0af858f18033b1
 - kind: project-relative
   target: claude
@@ -1846,8 +1846,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - kiao-lp/skill-verify
-  active_owner: kiao-lp/skill-verify
+  - ./.apm/resources/skill-verify
+  active_owner: ./.apm/resources/skill-verify
   content_hash: sha256:9eb132356fec4ff089a2b19cbb7a303b3aafb5c2dac3c670a316ba88346494d1
 - kind: project-relative
   target: codex
@@ -1954,8 +1954,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - kiao-lp/skill-file-actions
-  active_owner: kiao-lp/skill-file-actions
+  - ./.apm/resources/skill-file-actions
+  active_owner: ./.apm/resources/skill-file-actions
   content_hash: null
 - kind: project-relative
   target: codex
@@ -1963,8 +1963,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - kiao-lp/skill-file-actions
-  active_owner: kiao-lp/skill-file-actions
+  - ./.apm/resources/skill-file-actions
+  active_owner: ./.apm/resources/skill-file-actions
   content_hash: sha256:c4e17916dd7cf7e97c9276786424a82f22142f3624949e7eaa11158881ae3ee3
 - kind: project-relative
   target: codex
@@ -1972,8 +1972,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - kiao-lp/skill-file-actions
-  active_owner: kiao-lp/skill-file-actions
+  - ./.apm/resources/skill-file-actions
+  active_owner: ./.apm/resources/skill-file-actions
   content_hash: sha256:ba272694078bcc284afa996600811009eb6d67cfb876a0607ae21ac41df1b43b
 - kind: project-relative
   target: codex
@@ -1981,8 +1981,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - kiao-lp/skill-file-actions
-  active_owner: kiao-lp/skill-file-actions
+  - ./.apm/resources/skill-file-actions
+  active_owner: ./.apm/resources/skill-file-actions
   content_hash: sha256:a2e1329dd4e25e008bbb5341d32468df2071f423aea47c7668c5453c51a0388d
 - kind: project-relative
   target: codex
@@ -1990,8 +1990,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - kiao-lp/skill-file-actions
-  active_owner: kiao-lp/skill-file-actions
+  - ./.apm/resources/skill-file-actions
+  active_owner: ./.apm/resources/skill-file-actions
   content_hash: sha256:8dea16e09370f6e41a75baacee88b6d2a0e00d301e4dad5d2bc32acb3bfbc821
 - kind: project-relative
   target: codex
@@ -1999,8 +1999,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - kiao-lp/skill-file-actions
-  active_owner: kiao-lp/skill-file-actions
+  - ./.apm/resources/skill-file-actions
+  active_owner: ./.apm/resources/skill-file-actions
   content_hash: sha256:5490adc643fcafaa02c304548802118f79a56b21e5db16978aba412e837c4a77
 - kind: project-relative
   target: codex
@@ -2008,8 +2008,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - kiao-lp/skill-file-actions
-  active_owner: kiao-lp/skill-file-actions
+  - ./.apm/resources/skill-file-actions
+  active_owner: ./.apm/resources/skill-file-actions
   content_hash: sha256:a3700b42841d83313037cead5db0294294dbb165cf1390ec6a0bc0ada4d6cbb7
 - kind: project-relative
   target: codex
@@ -2935,8 +2935,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - kiao-lp/skill-verify
-  active_owner: kiao-lp/skill-verify
+  - ./.apm/resources/skill-verify
+  active_owner: ./.apm/resources/skill-verify
   content_hash: null
 - kind: project-relative
   target: codex
@@ -2944,8 +2944,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - kiao-lp/skill-verify
-  active_owner: kiao-lp/skill-verify
+  - ./.apm/resources/skill-verify
+  active_owner: ./.apm/resources/skill-verify
   content_hash: sha256:c4e17916dd7cf7e97c9276786424a82f22142f3624949e7eaa11158881ae3ee3
 - kind: project-relative
   target: codex
@@ -2953,8 +2953,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - kiao-lp/skill-verify
-  active_owner: kiao-lp/skill-verify
+  - ./.apm/resources/skill-verify
+  active_owner: ./.apm/resources/skill-verify
   content_hash: sha256:08b93a2557b1837851c8bae2abc3922973d4a5df8209d6655d0af858f18033b1
 - kind: project-relative
   target: codex
@@ -2962,8 +2962,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - kiao-lp/skill-verify
-  active_owner: kiao-lp/skill-verify
+  - ./.apm/resources/skill-verify
+  active_owner: ./.apm/resources/skill-verify
   content_hash: sha256:9eb132356fec4ff089a2b19cbb7a303b3aafb5c2dac3c670a316ba88346494d1
 - kind: project-relative
   target: codex

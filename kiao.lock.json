@@ -1,3 +1,12 @@
 {
-  "resources": []
+  "resources": [
+    {
+      "name": "skill-file-actions",
+      "commit": "8e30c12429f7665eff2ae383843b206e2c774d72"
+    },
+    {
+      "name": "skill-verify",
+      "commit": "501a0d8c2fb4e70eb8d8dfba2dde79037cb393a9"
+    }
+  ]
 }
