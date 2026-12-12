@@ -1,11 +1,17 @@
 ---
 name: kiao-ui-design
-description: Concevoir, modifier et relire toute IHM de KIAO, neuve ou existante, dans Dashboard, ses plugins et les applications natives. Appliquer les règles de densité, de choix des contrôles, d’infobulles et de lecture des listes.
+description: Concevoir, modifier et relire toute IHM de KIAO, neuve ou existante, dans Dashboard, ses plugins et les applications natives. Appliquer les règles de lisibilité, de densité, de choix des contrôles, d’infobulles et de lecture des listes.
 ---
 
 # Concevoir une IHM KIAO
 
 Avant de dessiner ou de modifier une vue, identifier ce que la personne doit **repérer**, **faire souvent** et **examiner en détail**. Réserver la place permanente aux deux premiers besoins. Sur une vue existante, appliquer ces décisions au parcours touché, y compris à ses états vide, renseigné et indisponible.
+
+## Densité et taille du texte
+
+**Une interface compacte doit conserver les tailles de texte usuelles d’une interface grand public.** Pour chaque rôle, appliquer la taille usuelle de la plateforme et respecter ses réglages d’agrandissement pour que les personnes qui voient moins bien puissent lire et utiliser l’interface. Dans Dashboard, prendre **14 px comme repère** pour les libellés de commande à l’échelle par défaut, y compris dans les menus contextuels. **Un libellé d’action à 12 px est trop petit.** Ajuster la typographie commune si le thème impose une taille inférieure à celle attendue pour ce rôle.
+
+**Régler la densité par la disposition.** Réduire les marges et paddings cumulés, rapprocher les éléments qui se lisent ensemble, retirer les libellés redondants et regrouper les actions occasionnelles dans un menu. Si le texte manque de place, agrandir son conteneur ou autoriser le retour à la ligne. Préserver l’interligne et les cibles de pointage.
 
 ## Panneaux et commandes
 
@@ -20,8 +26,8 @@ Avant de dessiner ou de modifier une vue, identifier ce que la personne doit **r
 ## Formulaires et choix
 
 - Grouper les champs par objet ou par décision, sans headings de formulaire. Utiliser au besoin un groupe sémantique nommé. Préférer un **placeholder court** au libellé visible systématique. Associer un nom accessible stable au contrôle (`aria-label` ou `aria-labelledby` sur le web). Après saisie, le nom et l’infobulle permettent encore d’identifier la valeur. Une question rédigée par l’auteur d’un formulaire ou deux valeurs remplies impossibles à distinguer peuvent justifier une légende persistante.
-- Appliquer à **tous les contrôles** la même taille, la police du thème et la même graisse depuis le style commun, y compris dans les listes ouvertes. Utiliser exclusivement les sélecteurs et menus déroulants de KIAO. Dans Dashboard, ce sont `Select`, `AutoComplete` et `Dropdown` d’Ant Design sous le thème `kiao-style`, et `ContextMenu` pour les menus contextuels. Pour le texte d’un contrôle personnalisé, réutiliser `kiao-control-text`.
-- Dans un groupe de champs, garder **7 px d’écart horizontal et vertical**, y compris après un retour à la ligne. Donner **23 px de hauteur, bordure comprise**, aux champs de saisie sur une ligne et aux sélecteurs fermés. Pour une sélection multiple sur une ligne, résumer les valeurs qui débordent et les garder accessibles dans le menu. Laisser les zones de texte multiligne grandir avec leur contenu.
+- Appliquer à **tous les contrôles** la même taille de texte usuelle, la police du thème et la même graisse depuis le style commun, y compris dans les listes ouvertes. Utiliser exclusivement les sélecteurs et menus déroulants de KIAO. Dans Dashboard, ce sont `Select`, `AutoComplete` et `Dropdown` d’Ant Design sous le thème `kiao-style`, et `ContextMenu` pour les menus contextuels. Pour le texte d’un contrôle personnalisé, réutiliser `kiao-control-text`.
+- Dans un groupe de champs, garder **7 px d’écart horizontal et vertical**, y compris après un retour à la ligne. Viser **23 px de hauteur, bordure comprise**, pour les champs de saisie sur une ligne et les sélecteurs fermés. Laisser le contrôle grandir dès que le texte et son interligne demandent plus de place. Pour une sélection multiple sur une ligne, résumer les valeurs qui débordent et les garder accessibles dans le menu. Laisser les zones de texte multiligne grandir avec leur contenu.
 - Dans Dashboard, appliquer `kiao-compact-form` au conteneur pour activer les styles de `exchange/dashboard/src/core/ui-foundation/forms/compact-forms.css`. À l’intérieur, utiliser `kiao-form-row` pour une rangée qui se replie, `kiao-form-stack` pour une pile de champs et `var(--kiao-form-gap)` dans les grilles ou dispositions propres au panneau. Utiliser `Input` et `Select` d’Ant Design en taille `small`. Appliquer `kiao-form-control` à un déclencheur de sélection personnalisé et `kiao-form-autosize` à une zone de texte qui part d’une ligne et s’agrandit.
 - Pour un **choix binaire**, utiliser une **case à cocher**. Un interrupteur convient à l’activation immédiate d’un mode, comme le filtre du board. Réserver les radios à un choix exclusif entre plusieurs options nommées, jamais à un choix binaire. Ne mettre aucun libellé visible à côté d’une case, d’un interrupteur ou d’un bouton radio. Donner à chacun son nom accessible, son état et son infobulle. Si « sans réponse » est une valeur du domaine, la préserver distinctement de « non ».
 - Garder l’erreur de validation auprès du champ concerné et l’y associer. Pour une opération asynchrone, signaler l’attente sur la commande qui l’a déclenchée. Afficher l’avancement mesuré si le total est connu, sinon nommer l’opération en cours. Stabiliser la cible et les valeurs soumises, empêcher les répétitions, laisser utilisables les actions indépendantes. Distinguer chargement initial, liste vide, échec avec reprise et rafraîchissement de données déjà utilisables.
@@ -80,7 +86,9 @@ const help = <>
 
 Vérifier le parcours avec **une valeur vide puis remplie**, au pointeur et au clavier. Dans un panneau étroit ou tactile, atteindre l’action principale, le menu, les détails et la fermeture. Inspecter le DOM rendu pour les noms, les états et les `title` natifs. Survoler un champ obligatoire et une icône évidente pour contrôler la forme, le texte, l’étoile et l’absence de seconde bulle. Pour un composant thémé, vérifier la lisibilité de la sélection et du focus en clair et en sombre.
 
-Pour un **formulaire**, mesurer dans le navigateur les **7 px** entre les champs voisins sur les deux axes, puis les **23 px** du cadre d’un champ de saisie et d’un sélecteur fermé. Comparer la police, la taille et la graisse d’un champ, d’un bouton, d’une valeur sélectionnée et des options ouvertes. Vérifier aussi un champ avec une icône intégrée et une rangée repliée dans le panneau étroit.
+Pour la **typographie**, contrôler la taille réellement rendue des libellés, y compris dans le menu contextuel ouvert. Agrandir le texte avec le zoom du navigateur ou le réglage de la plateforme. Dans un panneau étroit, vérifier que les libellés restent lisibles et les commandes utilisables.
+
+Pour un **formulaire**, mesurer dans le navigateur les **7 px** entre les champs voisins sur les deux axes. Vérifier que le cadre d’un champ de saisie et d’un sélecteur fermé suit la hauteur de référence de **23 px** quand le texte y tient et s’agrandit quand il le faut. Comparer la police, la taille et la graisse d’un champ, d’un bouton, d’une valeur sélectionnée et des options ouvertes. Vérifier aussi un champ avec une icône intégrée et une rangée repliée dans le panneau étroit.
 
 Pour une **barre d’onglets**, choisir le libellé de menu le plus long, fermer le menu et comparer le déclencheur à un bouton à icône voisin. Redimensionner le panneau déjà ouvert dans les deux sens. Vérifier que la légende reste centrée entre les groupes, disparaît en entier puis revient, et que le renommage de l’objet reste accessible dans le panneau.
 
