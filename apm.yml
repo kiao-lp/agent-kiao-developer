@@ -1,7 +1,7 @@
 dependencies:
     apm:
         - git: https://github.com/kiao-lp/agent-developer.git
-          ref: v1.0.0
+          ref: v1.0.2
         - alias: file-actions
           git: git@github.com:kiao-lp/skill-file-actions.git
         - alias: verify
@@ -11,4 +11,4 @@ name: agent-kiao-developer
 targets:
     - codex
     - claude
-version: 1.1.0
+version: 1.1.1
