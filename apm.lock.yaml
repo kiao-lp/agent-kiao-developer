@@ -1596,7 +1596,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:91a83737d919f6c9282ba1465530928df982bd2e651c727188245a20a25c958f
+  content_hash: sha256:c336dc5e8e553a30c14d31e98b5af3a052b21a7ed60be12a9b5093050b5dc928
 - kind: project-relative
   target: claude
   value: .claude/skills/markdown-anchors
@@ -2712,7 +2712,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:91a83737d919f6c9282ba1465530928df982bd2e651c727188245a20a25c958f
+  content_hash: sha256:c336dc5e8e553a30c14d31e98b5af3a052b21a7ed60be12a9b5093050b5dc928
 - kind: project-relative
   target: codex
   value: .agents/skills/markdown-anchors
@@ -3215,7 +3215,7 @@ local_deployed_file_hashes:
   .agents/skills/kiao-integration/references/principles.md: sha256:ae7e326f30baae8f5258816d485956b2935f33bfccb37005aa19fc1f6326cdcd
   .agents/skills/kiao-integration/references/protocol.md: sha256:5c052c0ac9d445465f4487430585cd6e3b53e6588225d93d3ad584d9fd89b4e7
   .agents/skills/kiao-integration/references/toolbox.md: sha256:6e7e72475f269d0276a3adc2c8cd481b215790b12277d7bf3512d4bd2070cdde
-  .agents/skills/kiao-ui-design/SKILL.md: sha256:91a83737d919f6c9282ba1465530928df982bd2e651c727188245a20a25c958f
+  .agents/skills/kiao-ui-design/SKILL.md: sha256:c336dc5e8e553a30c14d31e98b5af3a052b21a7ed60be12a9b5093050b5dc928
   .claude/agents/agent-kiao-developer.md: sha256:3ca73b52afaa4be28e053a7f7fde2e9d9005f14902d1f1c27ba853aede374f8a
   .claude/skills/kiao-dcms/SKILL.md: sha256:a79a7275a8e710cdfe94c2d99b42febd63ac8398db526b23149d64564b0c5b70
   .claude/skills/kiao-dcms/apm.yml: sha256:697c24c888adc96eee14391857e67074068b72d2c36ed03dfb892983bb41acb6
@@ -3237,5 +3237,5 @@ local_deployed_file_hashes:
   .claude/skills/kiao-integration/references/principles.md: sha256:ae7e326f30baae8f5258816d485956b2935f33bfccb37005aa19fc1f6326cdcd
   .claude/skills/kiao-integration/references/protocol.md: sha256:5c052c0ac9d445465f4487430585cd6e3b53e6588225d93d3ad584d9fd89b4e7
   .claude/skills/kiao-integration/references/toolbox.md: sha256:6e7e72475f269d0276a3adc2c8cd481b215790b12277d7bf3512d4bd2070cdde
-  .claude/skills/kiao-ui-design/SKILL.md: sha256:91a83737d919f6c9282ba1465530928df982bd2e651c727188245a20a25c958f
+  .claude/skills/kiao-ui-design/SKILL.md: sha256:c336dc5e8e553a30c14d31e98b5af3a052b21a7ed60be12a9b5093050b5dc928
   .codex/agents/agent-kiao-developer.toml: sha256:dcee2fbd0fa235529eb523167412c1e046ef2d46576eea44ef8c8f562f5ce75b
