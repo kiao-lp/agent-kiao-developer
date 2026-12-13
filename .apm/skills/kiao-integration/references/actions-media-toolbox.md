@@ -12,7 +12,8 @@ The contracts are now separate. This page retains the previous links and anchors
 
 ## File actions
 
-Read the [file-action contract](../../file-actions/references/contract.md) for descriptors, applicability and provider results.
+For descriptors, applicability and provider results, read `references/contract.md` in the
+`file-actions` skill.
 
 ## Media
 

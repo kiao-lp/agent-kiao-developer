@@ -25,8 +25,8 @@ and runtime resolution.
 means is the toolbox catalogue — `pub.json`, embedded in the binary and refreshed at every
 deployment, plus whatever catalogue files the deployment staged beside it — with one recipe per
 platform; an id it does not declare is `400`, and that is the whole of what bounds this surface.
-It is the same bargain [file actions](../../file-actions/references/contract.md) strike — a declaration the deployment owns,
-and a client that can only name an entry of it.
+File actions use the same model. The deployment declares the available operations, and the client
+selects one by ID. See `references/contract.md` in the `file-actions` skill.
 
 ```jsonc
 // GET /toolbox

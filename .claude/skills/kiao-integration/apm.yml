@@ -1,3 +1,0 @@
-name: kiao-integration
-version: 0.1.0
-targets: [codex, claude]
