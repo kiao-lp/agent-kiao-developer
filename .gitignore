@@ -67,6 +67,7 @@ dist/
 /.agents/skills/template-lang/SKILL.md
 /.agents/skills/template-lang/apm.yml
 /.agents/skills/template-lang/kiao.lock.json
+/.agents/skills/user-facing-problems/SKILL.md
 /.agents/skills/verify/.gitignore
 /.agents/skills/verify/SKILL.md
 /.agents/skills/verify/apm.yml
@@ -134,6 +135,7 @@ dist/
 /.claude/skills/template-lang/SKILL.md
 /.claude/skills/template-lang/apm.yml
 /.claude/skills/template-lang/kiao.lock.json
+/.claude/skills/user-facing-problems/SKILL.md
 /.claude/skills/verify/.gitignore
 /.claude/skills/verify/SKILL.md
 /.claude/skills/verify/apm.yml

@@ -37,7 +37,7 @@ Un **texte facile à mémoriser** peut s’afficher plus petit, comme le nom d�
 
 ### Compacité des formulaires dans les panneaux
 
-Appliquer les règles suivantes **uniquement aux formulaires intégrés à un panneau**. Dans une modale, la disposition, les dimensions et les libellés peuvent suivre les besoins du formulaire.
+Appliquer les règles suivantes **uniquement aux formulaires intégrés à un panneau**. Dans une modale ou une page de configuration, la disposition, les dimensions et les libellés peuvent suivre les besoins du formulaire.
 
 - Omettre les titres de formulaire. Préférer un **placeholder court** au libellé visible systématique. Après saisie, le nom accessible et l’infobulle permettent encore d’identifier la valeur. Une question rédigée par l’auteur d’un formulaire ou deux valeurs remplies impossibles à distinguer peuvent justifier une légende persistante. Ne mettre aucun libellé visible à côté d’une case, d’un interrupteur ou d’un bouton radio.
 - Dans un groupe de champs, garder **7 px d’écart horizontal et vertical**, y compris après un retour à la ligne. Viser **23 px de hauteur, bordure comprise**, pour les champs de saisie sur une ligne et les sélecteurs fermés. Laisser le contrôle grandir dès que le texte et son interligne demandent plus de place. Pour une sélection multiple sur une ligne, résumer les valeurs qui débordent et les garder accessibles dans le menu. Laisser les zones de texte multiligne grandir avec leur contenu.

@@ -1,20 +1,29 @@
 lockfile_version: '4'
 apm_version: 0.39.1
+manifest_targets:
+- claude
+- codex
 dependencies:
 - repo_url: kiao-lp/agent-developer
   name: agent-developer
   host: github.com
-  resolved_commit: 7fe94acffd442828627732b4dcc4cd10577d4cb4
-  resolved_ref: v1.0.2
-  version: 1.0.2
+  resolved_commit: 0a51ec16685f9f97a4e5bb9c7fd42c523676aeeb
+  resolved_ref: v1.1.0
+  version: 1.1.0
   package_type: apm_package
   deployed_files:
+  - .agents/skills/user-facing-problems
+  - .agents/skills/user-facing-problems/SKILL.md
   - .claude/agents/agent-developer.md
+  - .claude/skills/user-facing-problems
+  - .claude/skills/user-facing-problems/SKILL.md
   - .codex/agents/agent-developer.toml
   deployed_file_hashes:
+    .agents/skills/user-facing-problems/SKILL.md: sha256:a57f890ef575722ada3e3d87455171d40d1e065f8b81f624e33eb757d1050663
     .claude/agents/agent-developer.md: sha256:58c3ad2658229fafbe984954753b0e124227b252b87903a74877474abf2c0519
+    .claude/skills/user-facing-problems/SKILL.md: sha256:a57f890ef575722ada3e3d87455171d40d1e065f8b81f624e33eb757d1050663
     .codex/agents/agent-developer.toml: sha256:10e9c853b028a227805ebda779f7f166355e36afc6685548ca4380a5699f0876
-  content_hash: sha256:e8cde73c7fc4934a6e54f244256425e367203273135976e107109460ad2f1110
+  content_hash: sha256:b5a78f4d505cafb2a39cae78b10a0b18b262219e272ea2225679b864be4d95af
   package_targets:
   - claude
   - codex
@@ -87,8 +96,8 @@ dependencies:
 - repo_url: kiao-lp/agent-developer
   name: coder-guidance
   host: github.com
-  resolved_commit: 7fe94acffd442828627732b4dcc4cd10577d4cb4
-  resolved_ref: 7fe94acffd442828627732b4dcc4cd10577d4cb4
+  resolved_commit: 0a51ec16685f9f97a4e5bb9c7fd42c523676aeeb
+  resolved_ref: 0a51ec16685f9f97a4e5bb9c7fd42c523676aeeb
   version: 1.0.0
   virtual_path: .apm/resources/coder-guidance
   is_virtual: true
@@ -111,8 +120,8 @@ dependencies:
 - repo_url: kiao-lp/agent-developer
   name: mcp-fetch
   host: github.com
-  resolved_commit: 7fe94acffd442828627732b4dcc4cd10577d4cb4
-  resolved_ref: 7fe94acffd442828627732b4dcc4cd10577d4cb4
+  resolved_commit: 0a51ec16685f9f97a4e5bb9c7fd42c523676aeeb
+  resolved_ref: 0a51ec16685f9f97a4e5bb9c7fd42c523676aeeb
   version: 1.1.0
   virtual_path: .apm/resources/mcp-fetch
   is_virtual: true
@@ -126,8 +135,8 @@ dependencies:
 - repo_url: kiao-lp/agent-developer
   name: mcp-markitdown
   host: github.com
-  resolved_commit: 7fe94acffd442828627732b4dcc4cd10577d4cb4
-  resolved_ref: 7fe94acffd442828627732b4dcc4cd10577d4cb4
+  resolved_commit: 0a51ec16685f9f97a4e5bb9c7fd42c523676aeeb
+  resolved_ref: 0a51ec16685f9f97a4e5bb9c7fd42c523676aeeb
   version: 1.0.1
   virtual_path: .apm/resources/mcp-markitdown
   is_virtual: true
@@ -141,8 +150,8 @@ dependencies:
 - repo_url: kiao-lp/agent-developer
   name: mcp-playwright
   host: github.com
-  resolved_commit: 7fe94acffd442828627732b4dcc4cd10577d4cb4
-  resolved_ref: 7fe94acffd442828627732b4dcc4cd10577d4cb4
+  resolved_commit: 0a51ec16685f9f97a4e5bb9c7fd42c523676aeeb
+  resolved_ref: 0a51ec16685f9f97a4e5bb9c7fd42c523676aeeb
   version: 1.0.1
   virtual_path: .apm/resources/mcp-playwright
   is_virtual: true
@@ -156,8 +165,8 @@ dependencies:
 - repo_url: kiao-lp/agent-developer
   name: repository-documentation-guidance
   host: github.com
-  resolved_commit: 7fe94acffd442828627732b4dcc4cd10577d4cb4
-  resolved_ref: 7fe94acffd442828627732b4dcc4cd10577d4cb4
+  resolved_commit: 0a51ec16685f9f97a4e5bb9c7fd42c523676aeeb
+  resolved_ref: 0a51ec16685f9f97a4e5bb9c7fd42c523676aeeb
   version: 1.0.0
   virtual_path: .apm/resources/repository-documentation-guidance
   is_virtual: true
@@ -1525,7 +1534,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:7c9d0dbd1d933b3835f33f07695a2785fd67e74a4028ace534905f9dd304420b
+  content_hash: sha256:a1db783e8c97c3f9a441d01d345a5eaf88627fab2268a31d4b96bad8d341f442
 - kind: project-relative
   target: claude
   value: .claude/skills/markdown-anchors
@@ -1742,6 +1751,24 @@ deployments:
   - kiao-lp/skill-template-lang
   active_owner: kiao-lp/skill-template-lang
   content_hash: sha256:3544ceb6d9770ba4a72e429a8a73eec3313c482365c4b8c35784f3709e4a0571
+- kind: project-relative
+  target: claude
+  value: .claude/skills/user-facing-problems
+  runtime: null
+  scope: project
+  owners:
+  - kiao-lp/agent-developer
+  active_owner: kiao-lp/agent-developer
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/user-facing-problems/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - kiao-lp/agent-developer
+  active_owner: kiao-lp/agent-developer
+  content_hash: sha256:a57f890ef575722ada3e3d87455171d40d1e065f8b81f624e33eb757d1050663
 - kind: project-relative
   target: claude
   value: .claude/skills/verify
@@ -2641,7 +2668,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:7c9d0dbd1d933b3835f33f07695a2785fd67e74a4028ace534905f9dd304420b
+  content_hash: sha256:a1db783e8c97c3f9a441d01d345a5eaf88627fab2268a31d4b96bad8d341f442
 - kind: project-relative
   target: codex
   value: .agents/skills/markdown-anchors
@@ -2858,6 +2885,24 @@ deployments:
   - kiao-lp/skill-template-lang
   active_owner: kiao-lp/skill-template-lang
   content_hash: sha256:3544ceb6d9770ba4a72e429a8a73eec3313c482365c4b8c35784f3709e4a0571
+- kind: project-relative
+  target: codex
+  value: .agents/skills/user-facing-problems
+  runtime: null
+  scope: project
+  owners:
+  - kiao-lp/agent-developer
+  active_owner: kiao-lp/agent-developer
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/user-facing-problems/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - kiao-lp/agent-developer
+  active_owner: kiao-lp/agent-developer
+  content_hash: sha256:a57f890ef575722ada3e3d87455171d40d1e065f8b81f624e33eb757d1050663
 - kind: project-relative
   target: codex
   value: .agents/skills/verify
@@ -3196,7 +3241,7 @@ local_deployed_file_hashes:
   .agents/skills/kiao-integration/references/principles.md: sha256:ae7e326f30baae8f5258816d485956b2935f33bfccb37005aa19fc1f6326cdcd
   .agents/skills/kiao-integration/references/protocol.md: sha256:5c052c0ac9d445465f4487430585cd6e3b53e6588225d93d3ad584d9fd89b4e7
   .agents/skills/kiao-integration/references/toolbox.md: sha256:6e7e72475f269d0276a3adc2c8cd481b215790b12277d7bf3512d4bd2070cdde
-  .agents/skills/kiao-ui-design/SKILL.md: sha256:7c9d0dbd1d933b3835f33f07695a2785fd67e74a4028ace534905f9dd304420b
+  .agents/skills/kiao-ui-design/SKILL.md: sha256:a1db783e8c97c3f9a441d01d345a5eaf88627fab2268a31d4b96bad8d341f442
   .claude/agents/agent-kiao-developer.md: sha256:3ca73b52afaa4be28e053a7f7fde2e9d9005f14902d1f1c27ba853aede374f8a
   .claude/skills/kiao-dcms/SKILL.md: sha256:a79a7275a8e710cdfe94c2d99b42febd63ac8398db526b23149d64564b0c5b70
   .claude/skills/kiao-dcms/apm.yml: sha256:697c24c888adc96eee14391857e67074068b72d2c36ed03dfb892983bb41acb6
@@ -3234,5 +3279,5 @@ local_deployed_file_hashes:
   .claude/skills/kiao-integration/references/principles.md: sha256:ae7e326f30baae8f5258816d485956b2935f33bfccb37005aa19fc1f6326cdcd
   .claude/skills/kiao-integration/references/protocol.md: sha256:5c052c0ac9d445465f4487430585cd6e3b53e6588225d93d3ad584d9fd89b4e7
   .claude/skills/kiao-integration/references/toolbox.md: sha256:6e7e72475f269d0276a3adc2c8cd481b215790b12277d7bf3512d4bd2070cdde
-  .claude/skills/kiao-ui-design/SKILL.md: sha256:7c9d0dbd1d933b3835f33f07695a2785fd67e74a4028ace534905f9dd304420b
+  .claude/skills/kiao-ui-design/SKILL.md: sha256:a1db783e8c97c3f9a441d01d345a5eaf88627fab2268a31d4b96bad8d341f442
   .codex/agents/agent-kiao-developer.toml: sha256:dcee2fbd0fa235529eb523167412c1e046ef2d46576eea44ef8c8f562f5ce75b
