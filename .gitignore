@@ -17,12 +17,6 @@ dist/
 /.agents/skills/code-adjacent-architecture/references/madr.md
 /.agents/skills/code-adjacent-architecture/references/registers.md
 /.agents/skills/coder-guidance/SKILL.md
-/.agents/skills/file-actions/.gitignore
-/.agents/skills/file-actions/SKILL.md
-/.agents/skills/file-actions/apm.yml
-/.agents/skills/file-actions/references/contract.md
-/.agents/skills/file-actions/references/design.assets/01-plantuml.svg
-/.agents/skills/file-actions/references/design.md
 /.agents/skills/hybridflow/.gitignore
 /.agents/skills/hybridflow/SKILL.md
 /.agents/skills/hybridflow/apm.yml
@@ -69,9 +63,6 @@ dist/
 /.agents/skills/template-lang/apm.yml
 /.agents/skills/template-lang/kiao.lock.json
 /.agents/skills/user-facing-problems/SKILL.md
-/.agents/skills/verify/.gitignore
-/.agents/skills/verify/SKILL.md
-/.agents/skills/verify/apm.yml
 /.claude/skills/archdia/.gitignore
 /.claude/skills/archdia/SKILL.md
 /.claude/skills/archdia/apm.yml
@@ -86,12 +77,6 @@ dist/
 /.claude/skills/code-adjacent-architecture/references/madr.md
 /.claude/skills/code-adjacent-architecture/references/registers.md
 /.claude/skills/coder-guidance/SKILL.md
-/.claude/skills/file-actions/.gitignore
-/.claude/skills/file-actions/SKILL.md
-/.claude/skills/file-actions/apm.yml
-/.claude/skills/file-actions/references/contract.md
-/.claude/skills/file-actions/references/design.assets/01-plantuml.svg
-/.claude/skills/file-actions/references/design.md
 /.claude/skills/hybridflow/.gitignore
 /.claude/skills/hybridflow/SKILL.md
 /.claude/skills/hybridflow/apm.yml
@@ -138,7 +123,4 @@ dist/
 /.claude/skills/template-lang/apm.yml
 /.claude/skills/template-lang/kiao.lock.json
 /.claude/skills/user-facing-problems/SKILL.md
-/.claude/skills/verify/.gitignore
-/.claude/skills/verify/SKILL.md
-/.claude/skills/verify/apm.yml
 # End Kiao APM skill projection paths

@@ -7,4 +7,4 @@ name: agent-kiao-developer
 targets:
     - codex
     - claude
-version: 1.3.0
+version: 1.4.0
