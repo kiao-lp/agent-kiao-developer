@@ -2,10 +2,6 @@ dependencies:
     apm:
         - git: https://github.com/kiao-lp/agent-developer.git
           ref: v1.3.0
-        - alias: file-actions
-          git: git@github.com:kiao-lp/skill-file-actions.git
-        - alias: verify
-          git: git@github.com:kiao-lp/skill-verify.git
 description: Develops KIAO and maintains its repository documentation and agentic resources.
 name: agent-kiao-developer
 targets:
