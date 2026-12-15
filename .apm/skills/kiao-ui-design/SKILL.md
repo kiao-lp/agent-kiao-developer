@@ -39,6 +39,13 @@ Un **texte facile à mémoriser** peut s’afficher plus petit, comme le nom d�
 
 Appliquer les règles suivantes **uniquement aux formulaires intégrés à un panneau**. Dans une modale ou une page de configuration, la disposition, les dimensions et les libellés peuvent suivre les besoins du formulaire.
 
+Pondérer les critères de disposition selon le contexte, dans cet ordre de priorité.
+
+1. **Fréquence d’usage.** Placer les éléments les plus utilisés en haut et, s’il y a des onglets, dans le premier.
+2. **Cohérence.** Rapprocher les éléments qui servent la même fonction, relèvent du même raisonnement ou forment un ensemble cohérent.
+3. **Champs étroits.** Regrouper sur une même ligne les champs qui demandent peu de largeur.
+4. **Espace disponible.** Exploiter l’espace pour améliorer le confort. Par exemple, donner à une zone de texte multiligne toute la hauteur restante une fois les autres champs dimensionnés.
+
 - Omettre les titres de formulaire. Préférer un **placeholder court** au libellé visible systématique. Après saisie, le nom accessible et l’infobulle permettent encore d’identifier la valeur. Une question rédigée par l’auteur d’un formulaire ou deux valeurs remplies impossibles à distinguer peuvent justifier une légende persistante. Ne mettre aucun libellé visible à côté d’une case, d’un interrupteur ou d’un bouton radio.
 - Dans un groupe de champs, garder **7 px d’écart horizontal et vertical**, y compris après un retour à la ligne. Viser **23 px de hauteur, bordure comprise**, pour les champs de saisie sur une ligne et les sélecteurs fermés. Laisser le contrôle grandir dès que le texte et son interligne demandent plus de place. Pour une sélection multiple sur une ligne, résumer les valeurs qui débordent et les garder accessibles dans le menu. Laisser les zones de texte multiligne grandir avec leur contenu.
 - Dans Dashboard, appliquer `kiao-compact-form` au conteneur pour activer les styles de `exchange/dashboard/src/core/ui-foundation/forms/compact-forms.css`. À l’intérieur, utiliser `kiao-form-row` pour une rangée qui se replie, `kiao-form-stack` pour une pile de champs et `var(--kiao-form-gap)` dans les grilles ou dispositions propres au panneau. Utiliser `Input` et `Select` d’Ant Design en taille `small`. Appliquer `kiao-form-control` à un déclencheur de sélection personnalisé et `kiao-form-autosize` à une zone de texte qui part d’une ligne et s’agrandit.
