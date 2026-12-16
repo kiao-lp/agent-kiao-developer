@@ -1,10 +1,10 @@
 dependencies:
     apm:
         - git: https://github.com/kiao-lp/agent-developer.git
-          ref: v1.5.0
+          ref: v1.5.2
 description: Develops KIAO and maintains its repository documentation and agentic resources.
 name: agent-kiao-developer
 targets:
     - codex
     - claude
-version: 1.7.1
+version: 1.7.2
