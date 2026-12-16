@@ -5,13 +5,14 @@
     "claude",
     "codex",
     "muse",
-    "pi"
+    "pi",
+    "vibe"
   ],
   "supersedes": [
     "fb743ab0-923e-4719-be8e-a555a9713f98",
     "51dbead8-068b-4f16-b3b7-38dfa0966ad5"
   ],
   "createdAt": "2026-12-11T18:01:43.639811Z",
-  "updatedAt": "2026-12-15T12:16:03.958948724Z",
-  "revision": 25
+  "updatedAt": "2026-12-16T11:09:47.903270372Z",
+  "revision": 27
 }
