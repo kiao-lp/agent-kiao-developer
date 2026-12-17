@@ -22,6 +22,9 @@ there: a client renders blocks in index order and never sorts, groups or hoists 
 | `tool_use` | `name`, `input?`, `detail?`, `toolUseId?`, `result?`, `isError?`, `exitCode?` | A tool call: the 80-char chip summary, the whole input cut at 4000 characters — and what the call returned, cut at 8192, with whether that was an error and the exit status when the agent gave one. |
 | `subagent` | `text`, `subagent?` | A delegation: work the turn handed to a subagent. `text` is the parent's summary line, and `subagent` is what the child thought and did — see below. |
 
+At settlement the worker extracts a final [conversation form](conversation-forms.md)
+into the assistant record's `form` field and leaves the readable question in the text.
+
 Blocks are numbered per turn and addressed by index rather than by arrival, so a client fills a gap
 rather than closing it: a frame that went missing must not shift every block after it by one.
 

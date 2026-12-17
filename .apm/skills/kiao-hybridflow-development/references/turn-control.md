@@ -21,11 +21,8 @@ that surface, and the only one: it relays each ask as a `permission_request` and
 `permission_decision` it receives, echoing the original tool input as `updatedInput` on an allow
 because the CLI runs with whatever comes back.
 
-The flag is on the bypass turn too, and for a different reason — see [Questions](#questions) — but
-it does not weaken bypass: `--dangerously-skip-permissions` allows a tool call before it is ever
-asked about, so nothing about one reaches this service. Should one somehow arrive, it is allowed on
-the spot rather than shown, because a card in the mode that promises none would be the worse
-surprise.
+Bypass keeps the same transport. Claude allows tools before asking for approval.
+The worker allows any remaining permission requests immediately.
 
 `auto` passes `--permission-mode auto` so Claude Code can review eligible tool calls.
 Any requests Claude delegates to the host still travel over the control protocol. Claude Code falls
@@ -77,10 +74,10 @@ The mode is on the wire, rather than being a checkbox the browser keeps to itsel
 lives on the conversation like the others and every tab watching the turn treats its cards the same
 way. That is also why `sync` carries it.
 
-A **question** is never counted down, in any mode: `manualLive` allows a call whose answer it can
-guess, and there is nothing to guess in a question put to the user — see *Questions*.
+[Conversation forms](conversation-forms.md) have no deadline. Claude runs with
+`AskUserQuestion` disabled. The driver denies any residual call to it.
 
-- A control request this service cannot surface (`request_user_dialog`, `elicitation`) is answered
+A control request this service cannot surface (`request_user_dialog`, `elicitation`) is answered
   with an error rather than ignored, which would park the CLI on it.
 
 If Claude reports `Tool permission request failed: AbortError: Stream closed` in an error
@@ -146,44 +143,6 @@ That mechanism is what the whole design follows from:
 
 Nothing about a permission mode applies to it. A between is not a tool call and is not asked about;
 it is the user talking, which every mode allows.
-
-<a id="questions"></a>
-
-## Questions
-
-`AskUserQuestion` is the tool a turn calls to **put a question to the user** rather than guess at the
-answer: which of these approaches, which of these names, is this what you meant. It arrives as an
-ordinary `can_use_tool` request — same protocol, same parking, same `permission_resolved` — and it is
-answered as one, an allow whose `updatedInput` the CLI runs the tool with. What rides in on that
-input is the answers, keyed by question text, which is the map the tool reads and prints back to the
-model.
-
-Everything else about it is deliberately *not* a permission:
-
-- **It is a frame of its own.** `question_request` carries the questions structured — text, header,
-  `multiSelect`, and options of label, description and preview — because the user is choosing an
-  answer, not judging a tool call, and a card that showed them indented JSON would be asking them to
-  read the model's question out of its own serialisation. `question_answer` sends back one string per
-  question, positionally: the client answers the frame it was sent, and two questions worded the same
-  must not collapse into one answer.
-- **Nothing ever answers it on the user's behalf.** `manualLive` allows a card whose answer it can
-  guess once the live delay runs out; a question has no such answer, and guessing one would put words in the
-  user's mouth that the model then acts on. A question waits, in every mode, until it is answered or
-  dismissed — or until the turn is stopped, exactly like a permission left pending.
-- **It is asked in `bypassPermissions` too.** That mode is about which tool calls may run, and it has
-  no opinion about what the user thinks. This is the reason `--permission-prompt-tool stdio` is on
-  every turn: a CLI with nowhere to ask does not merely auto-deny AskUserQuestion, it does not offer
-  the model the tool at all — a turn that wanted to ask would be told the tool does not exist.
-- **A dismissal is an answer.** It sends the empty map, and the tool tells the model the question was
-  not answered. That is true, and it is better information than a made-up answer; leaving the card
-  alone instead parks the turn, which is the other legitimate choice and says nothing.
-- **The questions go back exactly as they came.** The service clones the tool input and adds
-  `answers` — and `annotations`, carrying the preview of the option that was picked, since the model
-  wrote those previews to be compared. The copy on the frame is trimmed to what a sidebar can render
-  and is never what is sent back: the CLI validates `updatedInput` against the tool's own schema.
-- **An ask this service cannot read as a question falls back to a permission card.** Refusing to
-  render it would park the turn on something nobody can see or dismiss; the permission card at least
-  shows the raw input and has a button.
 
 <a id="withdrawing-bypass"></a>
 

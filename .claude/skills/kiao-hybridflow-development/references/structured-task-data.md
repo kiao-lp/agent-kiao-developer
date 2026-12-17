@@ -23,6 +23,7 @@ completing the task successfully. The block has this form.
 ```
 ````
 
+A [conversation form](conversation-forms.md) suspends the task before export validation.
 Only the final response block is read for export. Earlier progress messages and tool results
 cannot supply it. Missing, incomplete, duplicate, invalid JSON or schema-invalid exports mark
 the task as an error and stop its chain. Only tasks completing with `done` export data.

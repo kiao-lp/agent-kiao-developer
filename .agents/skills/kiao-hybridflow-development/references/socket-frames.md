@@ -17,7 +17,7 @@ connected — a socket that dies drops its subscriptions and touches no turn at 
 JSON object discriminated by `type`; its frame class determines whether it carries a
 `conversationId`.
 
-**The socket is versioned with Dashboard.** `hello.protocolVersion` (currently `27`) must match
+**The socket is versioned with Dashboard.** `hello.protocolVersion` (currently `28`) must match
 the client's version; a mismatch stops reconnection and asks the user to reload.
 **Bump it whenever a frame's shape changes**, in `HarnessProtocolVersion`
 (`internal/hybridflow-runner/turns/engine.go`) and `HARNESS_PROTOCOL_VERSION`
@@ -86,7 +86,7 @@ output and shell state.
 | `between` | `conversationId`, `text` | Say something into the turn that is **already running**, without starting one. The text is written to the CLI's open stdin, which enqueues it and folds it into that turn at its next tool boundary; the model reads it there and carries on. No settings ride along — the turn's were fixed when it began — and no attachments. Refused with `no_running_turn` when there is no live turn to fold it into, or when its pipe has already closed; refused with `not_permitted` when the caller does not own the turn. Its length is bounded by the same two things a prompt's is — the 1 MiB frame cap, and the record cut — and by nothing of its own. An empty one is dropped in silence. Every subscriber gets a `between` frame carrying the same text. See [Between](turn-control.md#between). |
 | `stop` | `conversationId` | Kill the conversation's running turn. An unknown or idle conversation is a no-op. |
 | `permission_decision` | `conversationId`, `requestId`, `behavior`, `message?` | Answer a `permission_request`. `behavior` is `allow` or `deny`; `message` is the reason the model is told on a deny. Anything unanswerable — a second answer to the same `requestId`, an unknown request, a turn that has since ended — is dropped without reaching the CLI. |
-| `question_answer` | `conversationId`, `requestId`, `answers` | Answer a `question_request`. `answers` is one entry per question, **in the order they were asked**: the chosen option's label, the several labels comma-separated for a multi-select, or whatever the user typed instead. A blank entry is a question left unanswered, and all blanks is a dismissal. Unanswerable frames are dropped as above — and a `question_answer` never answers a permission, nor a `permission_decision` a question. |
+| `form_reply` | `conversationId`, `requestId`, `status`, `value?` | Answer the [pending form](conversation-forms.md). Use the assistant turn ID as `requestId`. Send `submitted` with the JSON value or `dismissed` without one. A refusal can report `form_reply_failed`. |
 
 `subscribe` and `unsubscribe` read **both** id fields and act on the de-duplicated union, so a client
 batching a single id has nothing to think about; the others read `conversationId` alone. A
@@ -144,25 +144,19 @@ failure also carries `package` on the notice and on the conversation's `error` f
 | `subagent` | conversation | `index`, `kind`, `text`, `subagent?` | The turn's block at `index` is this delegation: work the turn handed to a subagent. `text` is the parent's summary line, and `subagent` is what the child thought and did — the metadata (`subagentId`, `childSessionId`, `role`, `objective`, `status`, `result`, `durationMs`, `truncated`) and the child's own `blocks`, in the order it produced them, with its nested delegations the same way. It arrives whole, like a tool call: set it at its index rather than appending. |
 | `background` | conversation | `tasks` | The turn's background work, whole: every workflow, delegation and backgrounded tool call it has handed off, in first-sight order, finished ones kept — with a workflow's folded children beneath it. Replace, do not append. See [Background work](turn-replies.md#background-work). |
 | `permission_request` | conversation | `requestId`, `toolName`, `displayName?`, `description?`, `input?`, `toolUseId?`, `decideAt?` | The turn is parked until this is answered. `input` is the tool's whole input as indented JSON, cut at 4000 characters on a rune boundary — long enough to decide on, unlike the 80-char `tool_use` summary. `decideAt` is epoch millis and `manualLive` only: the moment this service will allow the call itself. |
-| `question_request` | conversation | `requestId`, `toolName`, `questions`, `toolUseId?` | The turn asked the user something and is parked until it is answered. `questions` is the ask itself, structured for a card rather than dumped as JSON: each carries `question`, an optional `header` chip, `multiSelect`, and `options` of `{label, description?, preview?}`. The options are a suggestion, never a closed list — a free-text answer is always legal, and a question may arrive with no options at all. |
-| `permission_resolved` | conversation | `requestId`, `outcome` | The request left the pending set: `allow`, `deny`, or `cancelled` when the CLI withdrew it. Every subscriber gets it, so a second tab showing the same card settles too. An answered question settles through it as an `allow` — answering it is what the tool call was for. |
+| `permission_resolved` | conversation | `requestId`, `outcome` | The request left the pending set: `allow`, `deny`, or `cancelled` when the CLI withdrew it. Every subscriber gets it, so a second tab showing the same card settles too. |
 | `between` | conversation | `text` | Something was said into this turn while it ran. Sent to every subscriber, so a tab that did not type it shows it too. It is not a block and never appears in `blocks`: the blocks are the turn's own account of itself, and this is the user interrupting it. |
 | `notice` | conversation | `text` | A line the turn's driver wants shown while it works — a silence naming itself, a wait worth knowing about. Ephemeral: never written to the transcript, never ending the turn, and each one supersedes the last. |
 | `done` | conversation | `exitCode` | The process exited. Never sent for a turn that was stopped — that one settles on `stopped`. |
 | `stopped` | conversation | — | Acknowledges `stop`, and is that turn's last word: whatever its stream was still draining is dropped behind it. |
-| `sync` | conversation, to the asking socket | `turnId`, `running`, `userText`, `betweens`, `blocks`, `permissionMode`, `harness`, `pendingPermissions`, `pendingQuestions`, `background`, `sessionId?`, `startedAt`, `finishedAt?`, `exitCode?` | The whole state of the conversation's current or last held turn, in answer to `subscribe`. `blocks` is that turn's **full** block list — replace, do not append; so is `betweens`, everything said into it since it started, in order; so is `background`, the turn's whole background roster. `permissionMode` repeats what `start` carried, because it is how the replayed `pendingPermissions` are to be treated and the conversation record does not learn it until the turn settles. |
+| `sync` | conversation, to the asking socket | `turnId`, `running`, `userText`, `betweens`, `blocks`, `permissionMode`, `harness`, `pendingPermissions`, `background`, `sessionId?`, `startedAt`, `finishedAt?`, `exitCode?` | The whole state of the conversation's current or last held turn, in answer to `subscribe`. `blocks` is that turn's **full** block list — replace, do not append; so is `betweens`, everything said into it since it started, in order; so is `background`, the turn's whole background roster. `permissionMode` repeats what `start` carried, because it is how the replayed `pendingPermissions` are to be treated and the conversation record does not learn it until the turn settles. |
 | `not_running` | conversation, to the asking socket | — | Subscribed, but no turn is held for this conversation. The normal state of an idle one. |
 | `error` | conversation | `code`, `message` | A turn was refused or failed. `turnId` is present only when there was a turn to pin it to — a prompt refused before anything is spawned carries none. |
 
 `sync` and `not_running` go to the socket that asked and to no other: they are replays of state
 rather than events, and broadcasting one would rewrite the other tabs' view of a turn they are
-already following correctly. `pendingPermissions` and `pendingQuestions` carry the earlier
-`permission_request` and `question_request` frames verbatim, so each still carries its own `type`.
-They are two lists rather than one because the two are answered by different frames: a client that
-put a question through the permission path would allow the tool call without collecting the answer
-it was made for. What is *not* in a `sync` is the completed transcript
-— that is `GET /hybridflow-runner/conversations/{id}`; this frame is only about the live turn, which is the part
-REST cannot have.
+already following correctly. `pendingPermissions` carries each original `permission_request`.
+Read completed messages and pending forms from `GET /hybridflow-runner/conversations/{id}`.
 
 ## Flows
 
@@ -183,7 +177,7 @@ reconnect        →  hello  →  subscribe[a,b]  →  sync{a} / sync{b}
 
 prompt (folder gone)       →  error{code:'bad_folder'}                 (nothing spawned)
 permission_request{a,t1}   →  permission_decision{a}  →  permission_resolved{a,t1}  (manual only)
-question_request{a,t1}     →  question_answer{a}      →  permission_resolved{a,t1}  (every mode)
+done{a,t1} → read pending form → form_reply{a,requestId:t1} → start{a,t2}
 ```
 
 Two orderings in there are contractual. The registry frame that marks a conversation busy goes out

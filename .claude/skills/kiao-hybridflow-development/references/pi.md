@@ -73,7 +73,7 @@ Profiles can be updated individually while other profiles still reference an old
 Resource entries have `path`, `version`, and `sha256`. They identify explicit local files; a turn
 checks the digest and never fetches packages. Prompt templates and extensions must support RPC;
 terminal-only custom layouts are outside the browser contract. KIAO's bundled bridge provides
-permission hooks and the `ask_user` tool. Native, MCP and nested Codemode tools share those hooks.
+permission hooks. Native, MCP and nested Codemode tools share those hooks.
 
 ## Options, conversations and turns
 
@@ -121,8 +121,7 @@ behavior; unsupported deferred operations are refused rather than silently queue
 
 Completed text/thinking blocks and tool calls/results are correlated once, including parallel and
 nested tool IDs. Provisional deltas are not exposed by this port. Retries and compaction emit notices.
-Questions use `question_request`/`question_answer`; permissions use their existing separate frames,
-with Manual Live deadlines owned by the hub.
+The hub owns Manual Live deadlines. Pi uses the shared [conversation forms](conversation-forms.md).
 
 `agent_end` is not terminal: Pi may retry or process queued messages. Only `agent_settled`, followed
 by process shutdown and descendant cleanup, produces the single terminal result. Stop clears the
