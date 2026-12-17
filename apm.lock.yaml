@@ -569,7 +569,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:55efa711b845b7b073fe8f3554da82f956e432e2c54be14afccf8a36f2982413
+  content_hash: sha256:fc3c398ae19da0976acf68fc45c0e1971010e326b777f0835c9381adf9341471
 - kind: project-relative
   target: claude
   value: .claude/rules/coding-prose.md
@@ -2855,7 +2855,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:024594092ad2344efcef8e54944d14242bc2578ee7bd4b64b593acb2fa5563c4
+  content_hash: sha256:edb33f775ccc464c55a8fde10eb6cd3f78be14ed1ab634f7a32eefd200a6bd94
 - kind: uri
   target: mcp
   value: fetch
@@ -3163,7 +3163,7 @@ local_deployed_file_hashes:
   .agents/skills/kiao-integration/references/toolbox.md: sha256:68974056055092d8f6dfff1ccdeae7194418db810c8bba0d5809d6893c728c68
   .agents/skills/kiao-ui-design/SKILL.md: sha256:7e71856009108e78e4035cd022561fdae321934c3b456df733423ee0d518f84d
   .agents/skills/verify/SKILL.md: sha256:603997c7326f538cd9427c1116870b15b139ae1e8cb1a9e7064e0d11cc5bd35a
-  .claude/agents/agent-kiao-developer.md: sha256:55efa711b845b7b073fe8f3554da82f956e432e2c54be14afccf8a36f2982413
+  .claude/agents/agent-kiao-developer.md: sha256:fc3c398ae19da0976acf68fc45c0e1971010e326b777f0835c9381adf9341471
   .claude/skills/file-actions/SKILL.md: sha256:ba272694078bcc284afa996600811009eb6d67cfb876a0607ae21ac41df1b43b
   .claude/skills/file-actions/references/contract.md: sha256:8dea16e09370f6e41a75baacee88b6d2a0e00d301e4dad5d2bc32acb3bfbc821
   .claude/skills/file-actions/references/design.assets/01-plantuml.svg: sha256:5490adc643fcafaa02c304548802118f79a56b21e5db16978aba412e837c4a77
@@ -3207,4 +3207,4 @@ local_deployed_file_hashes:
   .claude/skills/kiao-integration/references/toolbox.md: sha256:68974056055092d8f6dfff1ccdeae7194418db810c8bba0d5809d6893c728c68
   .claude/skills/kiao-ui-design/SKILL.md: sha256:7e71856009108e78e4035cd022561fdae321934c3b456df733423ee0d518f84d
   .claude/skills/verify/SKILL.md: sha256:603997c7326f538cd9427c1116870b15b139ae1e8cb1a9e7064e0d11cc5bd35a
-  .codex/agents/agent-kiao-developer.toml: sha256:024594092ad2344efcef8e54944d14242bc2578ee7bd4b64b593acb2fa5563c4
+  .codex/agents/agent-kiao-developer.toml: sha256:edb33f775ccc464c55a8fde10eb6cd3f78be14ed1ab634f7a32eefd200a6bd94
