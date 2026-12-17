@@ -14,7 +14,18 @@ Un **`board`** (*tableau*) est un objet du modèle Hybridflow. Dans le code, `Bo
 désigne le port d’accès aux tableaux dans worker ou l’adaptateur PostgreSQL dans
 hybridflow-store, selon le package.
 
-Référence du service
+## Hybridflow link
+
+Un **Hybridflow link** désigne une board ou un nœud, indépendamment de l’origine web
+et du point de montage de Dashboard. Le préfixe réservé `/hybridflow/boards` ouvre la liste.
+La destination `/hybridflow/boards/<slug>` ouvre **Board**. Le suffixe
+`/flow-nodes/<id>` ouvre aussi **Flow node** pour le nœud de cette board.
+Le slug est l’identifiant public actuel de la board. Le modifier change ses liens.
+
+Dans Dashboard et les outils MCP, utiliser `hybridflowLinkOf` et `parseHybridflowLink`
+de `kiao-worker/utils`. Les résultats de recherche de boards et de nœuds fournissent
+le champ `link` à reprendre dans le Markdown. Le skill `hybridflow` décrit les appels.
+Le répertoire de pièces jointes `/boards/<slug>/` relève de DCMS.
 
 ## Groupes contextuels imbriquables
 

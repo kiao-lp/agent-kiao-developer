@@ -7,7 +7,7 @@ description: Implement or review changes to KIAO's Hybridflow board model, runne
 
 | Change | Read |
 | --- | --- |
-| Graph, shared terminology, claims or change feeds | [Concepts](references/concepts.md), [interactions](references/interactions.md) |
+| Hybridflow links, graph, shared terminology, claims or change feeds | [Concepts](references/concepts.md), [interactions](references/interactions.md) |
 | Chain playback, run state or task completion | [Chain runs](references/chain-runs.md), [structured task data](references/structured-task-data.md) |
 | Conversation identity, folders or session continuation | [Conversation model](references/conversation-model.md), [conversation API](references/conversations.md) |
 | Harness options, quota or profiles | [Harnesses](references/harnesses.md), [Pi profiles](references/pi.md) |

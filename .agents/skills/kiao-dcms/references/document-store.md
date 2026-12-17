@@ -41,6 +41,10 @@ un seul `/` et se résout depuis le DCMS root. Par exemple, `/docs/guide.md` dé
 `/docs` un dossier et `/` le DCMS root lui-même. L’action qui copie cette référence s’appelle
 **Copy DCMS link**.
 
+Le préfixe `/hybridflow/boards` et ses descendants sont réservés aux **Hybridflow links**.
+Ils ouvrent des panneaux et restent inchangés lors du renommage ou de la suppression
+d’un document. Voir le catalogue des concepts dans `kiao-hybridflow-development`.
+
 Un DCMS link peut servir de destination Markdown ou de valeur dans un champ structuré,
 comme `members` ou `contents[].path` dans une unité et `settings.folder` dans Hybridflow.
 Les schémas `unit::` et `template::` peuvent porter un DCMS link après leur préfixe.
