@@ -56,8 +56,11 @@ External `installations` explicitly declare `{id, engine:"pi", version:"1.7.0", 
 external:true}`. The persisted `engine` key identifies the harness. `path` is an absolute
 executable or a declared command resolved on PATH. The worker checks its version. Toolbox
 installations are reported separately in `availableInstallations`.
-The toolbox ships Pi 1.7.0, using the official npm install lock
-with SHA256 verification and Node.js 22.19+, 23.8+ or 24+ with Zstandard support. The launcher
+The toolbox verifies SHA-256 digests for the Pi 1.7.0 manifest and the KIAO lock derived
+from that release. The modular CLI uses the locked `ws` package. If **Extensions and Components**
+offers **Install it again** for the same version, reinstall Pi to update its dependencies.
+Existing profiles and sessions keep their installation ID.
+Pi requires Node.js 22.19+, 23.8+ or 24+ with Zstandard support. The launcher
 prefers the toolbox's Node and checks the actual runtime's version and decompression capability
 before loading Pi. Cross-target image staging uses host npm without qualifying the host as a Pi
 runtime; the Docker build runs the same Node check inside Alpine and checks each preinstalled Pi.
