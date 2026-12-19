@@ -97,7 +97,7 @@ const help = <>
 
 | Exemple du Dashboard | Décision à reproduire lorsqu’on intervient |
 | --- | --- |
-| Tâche IA hybridflow, onglets **Spec**, **Options** et **Result** | La pile et les rangées reprennent les styles de formulaire communs. Comparer **Runner**, **Task folder** et **Execution profile**. Le statut, le changement de mode, le template et l’archivage tiennent à droite des onglets. Le titre s’identifie par son placeholder. |
+| Tâche IA hybridflow, onglets **Spec**, **Options** et **Result** | La pile et les rangées reprennent les styles de formulaire communs. Comparer **Runner**, **Task folder** et **Execution profile**. Le statut, le switch **Multi-part template** et l’archivage tiennent à droite des onglets. Le titre s’identifie par son placeholder. |
 | **Board**, **Boards**, **Conversations**, **Terminals** | Rapatrier les commandes de liste dans la barre existante. Le filtre du board garde son nom et sa documentation au survol et au focus, sans répéter « Board filter » à côté du switch. |
 | **File tree** | Ouvrir le menu de la ligne pour les opérations occasionnelles. Ses entrées combinent une icône, un espace et un verbe. |
 | **Agentic resources** et **Credential Store** | Partager les fiches et leurs menus. Montrer les harness disponibles et la version pour choisir un agent. Dans le coffre, le nom et l’état permettent de repérer la connexion à configurer. Déplier pour lire la description, copier un identifiant technique utile ou modifier les champs. |
