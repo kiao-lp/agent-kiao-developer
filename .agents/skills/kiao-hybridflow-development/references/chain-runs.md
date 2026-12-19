@@ -138,14 +138,17 @@ Only when none reports exhaustion does it use the soonest window at least 95% sp
 Expired observations and resets beyond the 32-day sanity bound are ignored. With no usable
 notice or quota window, it waits twenty minutes.
 
-**A Codex error is read off the turn's failure channel, not off its reply.** `codex exec` writes its
-errors as `error`/`turn.failed` events and then exits **zero**, having written no reply at all —
-read as text, that turn is an empty answer filed under a flow node and the flow node marked done. So
-the last failure the harness reported is a reading of its own, taken under two conditions: a turn that
-came back with no answer at all, and a **usage limit**, which no progress notice ever looks like and
-which is exactly the thing a run must not miss at the foot of an hour's work. Anything else reported
-by a turn that did answer is left alone. The summaries name the harness used for the turn — `Codex's
-usage limit was reached` under a Codex card.
+**Check the turn outcome before reading the final reply.** Chat Stop suspends the task.
+Otherwise, a nonzero exit or a terminal `failed` verdict overrides any progress, form, status
+or export. Codex reports `turn.failed` separately from recoverable `error` events. Claude's last
+`result` before settlement can report `is_error`. Both can fail with exit code zero.
+The transcript retains the original blocks, `exitCode`, `terminal` and `endReason`.
+
+Temporary faults and usage limits follow the retry rules above. A successful final answer
+after reconnection can complete the task. A permanent failure or exhausted retries mark the
+task `error` and end the run before output, workflow updates or any successor, including
+Shutdown. Only a successful turn can open a [form](conversation-forms.md) or default to
+`done` when the final reply omits `task-status`.
 
 A run updates flow nodes through the hybridflow-store client, using named operations on each flow node.
 The spool retains pending updates while the upstream is unavailable. Each update bumps
