@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Verify changes to KIAO with scoped tests or its throwaway Dashboard, worker and agentic-resource-manager stack.
+description: Verify KIAO changes with scoped tests, changed-code coverage or the throwaway Dashboard, worker and agentic-resource-manager stack.
 ---
 
 # Verify KIAO changes
@@ -8,6 +8,12 @@ description: Verify changes to KIAO with scoped tests or its throwaway Dashboard
 Run the smallest relevant Go package, Vitest file or Playwright spec. Use the full suite when the scope or a targeted failure warrants it. For documentation, review the diff, links and rendering. Run Playwright through `e2e/bin/run-tests.sh`; it creates the per-worker stacks, bounds execution and reports failures.
 
 For agent resources, install the exact draft or publication in a clean checkout with the catalogue's APM version. Check required rules from the packaged skill, with each affected container as the working directory.
+
+## Check changed behaviour
+
+For new branches, error handling or uncertain test reach, inspect the **changed production code** from the base checkout with `npm run coverage -- --diff --uncovered`. Use `--base REV` for committed work, `--component worker.runner` or `--file PATH` to narrow the scope. Each command runs the owning suites without starting KIAO. Add `--read` to query a matching full measurement without rerunning tests, and use `npm run --silent coverage -- --read --diff --json` for structured output.
+
+Inspect missing and skipped results before interpreting the percentages. Go reports whole blocks. Check that assertions exercise the expected behaviour and add useful cases, then rerun the relevant tests. Use `npm run metrics` for a complete Architecture evaluation. See `bin/architecture/README.md` in the base checkout for scope and report paths.
 
 ## Launch the throwaway stack
 
