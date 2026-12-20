@@ -1,5 +1,8 @@
 lockfile_version: '4'
 apm_version: 0.39.1
+manifest_targets:
+- claude
+- codex
 dependencies:
 - repo_url: kiao-lp/agent-developer
   name: agent-developer
@@ -38,14 +41,10 @@ dependencies:
   deployed_files:
   - .agents/skills/coder-guidance
   - .agents/skills/coder-guidance/SKILL.md
-  - .claude/rules/coding-prose.md
-  - .claude/rules/software-design.md
   - .claude/skills/coder-guidance
   - .claude/skills/coder-guidance/SKILL.md
   deployed_file_hashes:
     .agents/skills/coder-guidance/SKILL.md: sha256:747ff9ad9da11776b97d81f412c3b02d8c9356d6abddf08329a834e51bb238f3
-    .claude/rules/coding-prose.md: sha256:44d81dd79ef20f441e4235e8537f533ab2eb1677edbb3c323eb7ad273b024f8c
-    .claude/rules/software-design.md: sha256:80d22daa158221fa5460ab2c02eb5a88ffb9c251241b7ef3eef87dd19993d6f8
     .claude/skills/coder-guidance/SKILL.md: sha256:747ff9ad9da11776b97d81f412c3b02d8c9356d6abddf08329a834e51bb238f3
   content_hash: sha256:639e570ecaf537503ec9d69e12d4ecae7f3ec99419d1ecd420207d82a93abbd6
 - repo_url: kiao-lp/agent-developer
@@ -107,14 +106,10 @@ dependencies:
   deployed_files:
   - .agents/skills/repository-documentation-guidance
   - .agents/skills/repository-documentation-guidance/SKILL.md
-  - .claude/rules/documentation-presentation.md
-  - .claude/rules/repository-documentation.md
   - .claude/skills/repository-documentation-guidance
   - .claude/skills/repository-documentation-guidance/SKILL.md
   deployed_file_hashes:
     .agents/skills/repository-documentation-guidance/SKILL.md: sha256:85df54f1afb86062076418fab47a8b223ea3868fc3da46dd9adae9a5df9116c1
-    .claude/rules/documentation-presentation.md: sha256:7d41cf0b749f9ec336430516399b711031addf815e3264d8598a840dba7dde5d
-    .claude/rules/repository-documentation.md: sha256:a385ee9844704a9c49e4d09ab0ca1c765173b3a8f88846d2cd36c024a9c59327
     .claude/skills/repository-documentation-guidance/SKILL.md: sha256:85df54f1afb86062076418fab47a8b223ea3868fc3da46dd9adae9a5df9116c1
   content_hash: sha256:8734b2da85b93e21717cfe8c73bf16ebe122550b246e565ad9d2ed7363ef69d6
 - repo_url: kiao-lp/mcp-files
@@ -570,42 +565,6 @@ deployments:
   - .
   active_owner: .
   content_hash: sha256:fc3c398ae19da0976acf68fc45c0e1971010e326b777f0835c9381adf9341471
-- kind: project-relative
-  target: claude
-  value: .claude/rules/coding-prose.md
-  runtime: null
-  scope: project
-  owners:
-  - kiao-lp/agent-developer/.apm/resources/coder-guidance
-  active_owner: kiao-lp/agent-developer/.apm/resources/coder-guidance
-  content_hash: sha256:44d81dd79ef20f441e4235e8537f533ab2eb1677edbb3c323eb7ad273b024f8c
-- kind: project-relative
-  target: claude
-  value: .claude/rules/documentation-presentation.md
-  runtime: null
-  scope: project
-  owners:
-  - kiao-lp/agent-developer/.apm/resources/repository-documentation-guidance
-  active_owner: kiao-lp/agent-developer/.apm/resources/repository-documentation-guidance
-  content_hash: sha256:7d41cf0b749f9ec336430516399b711031addf815e3264d8598a840dba7dde5d
-- kind: project-relative
-  target: claude
-  value: .claude/rules/repository-documentation.md
-  runtime: null
-  scope: project
-  owners:
-  - kiao-lp/agent-developer/.apm/resources/repository-documentation-guidance
-  active_owner: kiao-lp/agent-developer/.apm/resources/repository-documentation-guidance
-  content_hash: sha256:a385ee9844704a9c49e4d09ab0ca1c765173b3a8f88846d2cd36c024a9c59327
-- kind: project-relative
-  target: claude
-  value: .claude/rules/software-design.md
-  runtime: null
-  scope: project
-  owners:
-  - kiao-lp/agent-developer/.apm/resources/coder-guidance
-  active_owner: kiao-lp/agent-developer/.apm/resources/coder-guidance
-  content_hash: sha256:80d22daa158221fa5460ab2c02eb5a88ffb9c251241b7ef3eef87dd19993d6f8
 - kind: project-relative
   target: claude
   value: .claude/skills/archdia
@@ -1343,7 +1302,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:331c10d7a1474845ab8a1fb91b15c298d663455aa83225bee9a0873f22f07db0
+  content_hash: sha256:45805e144149d0f9fad16a6fa1ced3837c501c8b76a9bb9817bf817ca4b8365d
 - kind: project-relative
   target: claude
   value: .claude/skills/kiao-hybridflow-development/references/structured-task-data.md
@@ -2459,7 +2418,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:331c10d7a1474845ab8a1fb91b15c298d663455aa83225bee9a0873f22f07db0
+  content_hash: sha256:45805e144149d0f9fad16a6fa1ced3837c501c8b76a9bb9817bf817ca4b8365d
 - kind: project-relative
   target: codex
   value: .agents/skills/kiao-hybridflow-development/references/structured-task-data.md
@@ -3149,7 +3108,7 @@ local_deployed_file_hashes:
   .agents/skills/kiao-hybridflow-development/references/interactions.assets/02-plantuml.svg: sha256:9409682ac89c396c65064d9e1d5b4be2ad46f1c084645377858e9c8be08c1db2
   .agents/skills/kiao-hybridflow-development/references/interactions.md: sha256:f771b5d3f8ba01afa55479505a043862e6a8228e416d4273e2b83494235febc6
   .agents/skills/kiao-hybridflow-development/references/pi.md: sha256:f977cc9ca7b0df7ffc12d6d6873c04ee6ef28d223f387903c1c3a7d1bc6ae2e0
-  .agents/skills/kiao-hybridflow-development/references/socket-frames.md: sha256:331c10d7a1474845ab8a1fb91b15c298d663455aa83225bee9a0873f22f07db0
+  .agents/skills/kiao-hybridflow-development/references/socket-frames.md: sha256:45805e144149d0f9fad16a6fa1ced3837c501c8b76a9bb9817bf817ca4b8365d
   .agents/skills/kiao-hybridflow-development/references/structured-task-data.md: sha256:0bb4a8f18ba30dd7802dff08cc798b01977a9cb7c88234e8335e5e3be1ebba3d
   .agents/skills/kiao-hybridflow-development/references/turn-control.md: sha256:d01c3508ca0c7245ca051cc30248775be0c5696c548ef9a365b1ce664ad37817
   .agents/skills/kiao-hybridflow-development/references/turn-replies.md: sha256:956f3b5b52a3f7af5ba54e76eead38bbbc1a1e92e01f724d49eb12d9c332037c
@@ -3193,7 +3152,7 @@ local_deployed_file_hashes:
   .claude/skills/kiao-hybridflow-development/references/interactions.assets/02-plantuml.svg: sha256:9409682ac89c396c65064d9e1d5b4be2ad46f1c084645377858e9c8be08c1db2
   .claude/skills/kiao-hybridflow-development/references/interactions.md: sha256:f771b5d3f8ba01afa55479505a043862e6a8228e416d4273e2b83494235febc6
   .claude/skills/kiao-hybridflow-development/references/pi.md: sha256:f977cc9ca7b0df7ffc12d6d6873c04ee6ef28d223f387903c1c3a7d1bc6ae2e0
-  .claude/skills/kiao-hybridflow-development/references/socket-frames.md: sha256:331c10d7a1474845ab8a1fb91b15c298d663455aa83225bee9a0873f22f07db0
+  .claude/skills/kiao-hybridflow-development/references/socket-frames.md: sha256:45805e144149d0f9fad16a6fa1ced3837c501c8b76a9bb9817bf817ca4b8365d
   .claude/skills/kiao-hybridflow-development/references/structured-task-data.md: sha256:0bb4a8f18ba30dd7802dff08cc798b01977a9cb7c88234e8335e5e3be1ebba3d
   .claude/skills/kiao-hybridflow-development/references/turn-control.md: sha256:d01c3508ca0c7245ca051cc30248775be0c5696c548ef9a365b1ce664ad37817
   .claude/skills/kiao-hybridflow-development/references/turn-replies.md: sha256:956f3b5b52a3f7af5ba54e76eead38bbbc1a1e92e01f724d49eb12d9c332037c

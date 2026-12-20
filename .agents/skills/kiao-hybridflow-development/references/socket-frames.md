@@ -17,7 +17,7 @@ connected — a socket that dies drops its subscriptions and touches no turn at 
 JSON object discriminated by `type`; its frame class determines whether it carries a
 `conversationId`.
 
-**The socket is versioned with Dashboard.** `hello.protocolVersion` (currently `28`) must match
+**The socket is versioned with Dashboard.** `hello.protocolVersion` (currently `29`) must match
 the client's version; a mismatch stops reconnection and asks the user to reload.
 **Bump it whenever a frame's shape changes**, in `HarnessProtocolVersion`
 (`internal/hybridflow-runner/turns/engine.go`) and `HARNESS_PROTOCOL_VERSION`
@@ -37,6 +37,7 @@ The frame class determines who receives a frame.
 | **socket-scoped** | no `conversationId` | the one socket, unprompted |
 | **registry-scoped** | `conversationId`, no `turnId` | **every** open socket, subscribed or not |
 | **service-scoped** | no `conversationId` | **every** open socket |
+| **browser assistance** | `conversationId`, `turnId`, `browserShareId`, `requestId` | only the socket that submitted the shared prompt |
 | **terminal-scoped** | `terminalId` | the socket watching or acting on that terminal |
 | **conversation-scoped** | `conversationId`, usually `turnId` | only the sockets subscribed to that conversation |
 
@@ -54,6 +55,27 @@ on the hub keyed by conversation, never on a turn: a turn is one CLI process, so
 living there would be lost at every turn boundary, and there would be nowhere at all to record
 interest in a conversation with no turn running — which is the normal state of the one the user is
 looking at.
+
+## Browser assistance
+
+`hello.browserSharing` signals a local **Dashboard MCP** entrypoint. Dashboard sends a fresh
+`browserShareId` on one manual `prompt` from the selected conversation. The worker checks
+the host profile and MCP availability, then supplies `kiao-dashboard` for that turn. A refusal
+uses `browser_unavailable`. A form answer, board run or later prompt supplies no implicit grant.
+
+1. **Request one step.** The MCP server posts a `BrowserAction` to
+   `/hybridflow-runner/browser`. Only the live callback token identifies the conversation and turn.
+   The worker sends `browser_request` with the action in `command` and a fresh request ID.
+2. **Check the target.** `observe` returns visible control descriptions and ephemeral IDs.
+   `point`, `click` and `type` require a current ID. `explain` and `waitForUser` require a message.
+   Dashboard checks the control again before applying an approved click or text replacement.
+   Mark sensitive subtrees with `data-browser-private`. Keep values and document bodies out of observations.
+3. **Settle once.** The same socket returns `browser_reply` with all four IDs and one string
+   field, `result` or `error`. Dashboard expires a step after 45 seconds. The worker allows
+   50 seconds and sends `browser_cancel` if the HTTP call expires or is cancelled.
+4. **Revoke.** `browser_revoke` identifies the conversation and share even before `start`.
+   Closing the tab or settling the turn also ends the grant. Never broadcast, persist, queue
+   or replay these frames. A disconnected tab leaves the turn running.
 
 ## Terminals
 
@@ -82,7 +104,7 @@ output and shell state.
 |---|---|---|
 | `subscribe` | `conversationIds` (or `conversationId`) | Register interest. Additive, idempotent, and legal for a conversation with no turn running. Each id is answered — to this socket alone — with a `sync` or a `not_running`. Re-sending it is how a client forces a resync after a reconnect. |
 | `unsubscribe` | `conversationIds` (or `conversationId`) | Stop receiving those conversations' frames. Their turns keep running. |
-| `prompt` | `conversationId`, `prompt`, `effort?`, `thinking?`, `permissionMode?`, `attachments?`, `responseTokenLimit?`, `resumeRunId?` | Start a turn and subscribe this socket to the conversation. `effort`, `thinking` and `permissionMode` override the conversation's defaults and become its new defaults. `thinking: false` disables extended thinking (`CLAUDE_CODE_DISABLE_THINKING=1`). The permission modes are `manual`, `manualLive`, `auto` and `bypassPermissions`. The service refuses a mode it does not support. A prompt while a turn is running is refused with `conversation_busy`. `attachments` carries up to ten existing ids from `POST /hybridflow-runner/attachments` in the order the user attached them. Missing attachments cause `bad_attachment`. Attachments and `responseTokenLimit` apply to this prompt only. |
+| `prompt` | `conversationId`, `prompt`, `effort?`, `thinking?`, `permissionMode?`, `attachments?`, `responseTokenLimit?`, `resumeRunId?`, `browserShareId?` | Start a turn and subscribe this socket to the conversation. `effort`, `thinking` and `permissionMode` override the conversation's defaults and become its new defaults. `thinking: false` disables extended thinking (`CLAUDE_CODE_DISABLE_THINKING=1`). The permission modes are `manual`, `manualLive`, `auto` and `bypassPermissions`. The service refuses a mode it does not support. A prompt while a turn is running is refused with `conversation_busy`. `attachments` carries up to ten existing ids from `POST /hybridflow-runner/attachments` in the order the user attached them. Missing attachments cause `bad_attachment`. Attachments and `responseTokenLimit` apply to this prompt only. |
 | `between` | `conversationId`, `text` | Say something into the turn that is **already running**, without starting one. The text is written to the CLI's open stdin, which enqueues it and folds it into that turn at its next tool boundary; the model reads it there and carries on. No settings ride along — the turn's were fixed when it began — and no attachments. Refused with `no_running_turn` when there is no live turn to fold it into, or when its pipe has already closed; refused with `not_permitted` when the caller does not own the turn. Its length is bounded by the same two things a prompt's is — the 1 MiB frame cap, and the record cut — and by nothing of its own. An empty one is dropped in silence. Every subscriber gets a `between` frame carrying the same text. See [Between](turn-control.md#between). |
 | `stop` | `conversationId` | Kill the conversation's running turn. An unknown or idle conversation is a no-op. |
 | `permission_decision` | `conversationId`, `requestId`, `behavior`, `message?` | Answer a `permission_request`. `behavior` is `allow` or `deny`; `message` is the reason the model is told on a deny. Anything unanswerable — a second answer to the same `requestId`, an unknown request, a turn that has since ended — is dropped without reaching the CLI. |
