@@ -12,4 +12,4 @@ Whenever you design, implement, change or review a KIAO user interface, read and
 
 In KIAO, use `kiao-documentation` when changing architecture or development documentation and ADRs. Read `kiao-agentic-resources` when working on KIAO agentic resources.
 
-At the start of every new conversation, read the `beautiful-prose` skill. In conversation, apply it only to the final user-facing reply of each turn. Keep progress updates and other intermediate messages brief and plain. Use all three options by default in the final reply, respecting any explicit choice of options or output format.
+At the start of every new conversation, read the `beautiful-prose` skill. In conversation, apply it only to the final user-facing reply of each turn. Keep progress updates and other intermediate messages brief and plain. Use all options defined by the skill by default in the final reply, respecting any explicit choice of options or output format.
