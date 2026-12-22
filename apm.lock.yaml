@@ -1226,7 +1226,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:a8799f45d6c6bc7239e6d20b6da0eef1cb268fe645d01949e6260ca05e613237
+  content_hash: sha256:6450e7f134b305dd237950f6d1e734258a98779927cc1a503ad01b5cb4225656
 - kind: project-relative
   target: claude
   value: .claude/skills/kiao-hybridflow-development
@@ -2342,7 +2342,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:a8799f45d6c6bc7239e6d20b6da0eef1cb268fe645d01949e6260ca05e613237
+  content_hash: sha256:6450e7f134b305dd237950f6d1e734258a98779927cc1a503ad01b5cb4225656
 - kind: project-relative
   target: codex
   value: .agents/skills/kiao-hybridflow-development
@@ -3137,7 +3137,7 @@ local_deployed_file_hashes:
   .agents/skills/kiao-documentation/apm.yml: sha256:55fe947ff2f5efc8a605a3afd5b8535d661be5c14ca7e59b55cf074ec5c098a7
   .agents/skills/kiao-file-store-migrations/SKILL.md: sha256:2a32b364a676d5d4d624d07b4d3298e5c6f3941eec607aa39c41f0bd21cd63fe
   .agents/skills/kiao-file-store-migrations/apm.yml: sha256:95728df8012942600f297c95f1961b76070a34ee31cbe83c298c2c9f2d296bf3
-  .agents/skills/kiao-file-store-migrations/references/contract.md: sha256:a8799f45d6c6bc7239e6d20b6da0eef1cb268fe645d01949e6260ca05e613237
+  .agents/skills/kiao-file-store-migrations/references/contract.md: sha256:6450e7f134b305dd237950f6d1e734258a98779927cc1a503ad01b5cb4225656
   .agents/skills/kiao-hybridflow-development/SKILL.md: sha256:274fc72d195c7238eb3220e18643dbeb324ec0a720b29a690c2a1f300158b78c
   .agents/skills/kiao-hybridflow-development/apm.yml: sha256:11c06f3219cac0f80f99f53ac5ce735875a1d0590acfa71521b5931915524b9b
   .agents/skills/kiao-hybridflow-development/references/chain-runs.md: sha256:e8a4e4c22a9d7ac5a926347b10ea3e4c9473466d53e655971b8b497e81f25762
@@ -3181,7 +3181,7 @@ local_deployed_file_hashes:
   .claude/skills/kiao-documentation/apm.yml: sha256:55fe947ff2f5efc8a605a3afd5b8535d661be5c14ca7e59b55cf074ec5c098a7
   .claude/skills/kiao-file-store-migrations/SKILL.md: sha256:2a32b364a676d5d4d624d07b4d3298e5c6f3941eec607aa39c41f0bd21cd63fe
   .claude/skills/kiao-file-store-migrations/apm.yml: sha256:95728df8012942600f297c95f1961b76070a34ee31cbe83c298c2c9f2d296bf3
-  .claude/skills/kiao-file-store-migrations/references/contract.md: sha256:a8799f45d6c6bc7239e6d20b6da0eef1cb268fe645d01949e6260ca05e613237
+  .claude/skills/kiao-file-store-migrations/references/contract.md: sha256:6450e7f134b305dd237950f6d1e734258a98779927cc1a503ad01b5cb4225656
   .claude/skills/kiao-hybridflow-development/SKILL.md: sha256:274fc72d195c7238eb3220e18643dbeb324ec0a720b29a690c2a1f300158b78c
   .claude/skills/kiao-hybridflow-development/apm.yml: sha256:11c06f3219cac0f80f99f53ac5ce735875a1d0590acfa71521b5931915524b9b
   .claude/skills/kiao-hybridflow-development/references/chain-runs.md: sha256:e8a4e4c22a9d7ac5a926347b10ea3e4c9473466d53e655971b8b497e81f25762

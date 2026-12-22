@@ -10,8 +10,8 @@ The common worker runs independent, named sources before serving requests. The a
 one base source and any additional sources. All pending base scripts run first; additional sources
 run in manifest order, each in ascending numeric version. Versions in different sources may overlap.
 
-The active base source is **`kiao`, baseline 18 (2026-10-20)**. V001–V018 are retired;
-**V019** moves Markdown document metadata under `document:`. The next base migration is **V020**.
+The active base source is **`kiao`, baseline 18 (2026-10-20)**. V001–V018 are retired.
+The base repository's `migrations/` directory lists the active scripts.
 Repository history: `migrations/cutover-2026-10-20.md` and `migrations/history.md`.
 
 ## Configuration and identity
@@ -53,7 +53,7 @@ Directories, examples, tests and the template are not migrations. Duplicate nume
 a source are errors, including differently padded spellings of the same number.
 
 ```sh
-node V020__example.js <absolute-dcms-root>
+node VNNN__example.js <absolute-dcms-root>
 ```
 
 The script starts in the DCMS root with these environment variables.
@@ -104,7 +104,7 @@ file migrations, and exits. It requires enabled, configured sources. Use the sam
 
 ## Authoring
 
-1. Select the source and use its next unused number **above its baseline** (base: V020).
+1. Select the source and use the next number above its baseline and all active scripts.
 2. Copy `migrations/migration-template.js`. Select by document shape, not filename alone.
 3. Use `loadIgnore(root)`/`scan(...)` for `.kiao-files` migration exclusions in `kiao-dcms`. Never rewrite arbitrary reachable
    files or blindly replace substrings. Ask with the path list if the intended document format is uncertain.
