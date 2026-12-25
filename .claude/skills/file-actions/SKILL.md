@@ -5,7 +5,7 @@ description: Add or change a KIAO file action, its manifest, provider, applicabi
 
 # File actions
 
-Read the [file-action contract](references/contract.md) and [integration sequence](references/design.md).
+Read the [file-action contract](/docs/solution-design/partitions/dcms/file-actions.md) and [integration sequence](/docs/solution-design/file-actions.md).
 
 1. Implement the provider endpoint and supply its manifest entry in the target assembly.
 2. Restart worker after a manifest change. Check the catalogue, applicability and operation result.

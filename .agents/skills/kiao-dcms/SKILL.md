@@ -7,11 +7,11 @@ description: Change KIAO document paths, links, formats, store configuration, fi
 
 | Change | Read |
 | --- | --- |
-| Paths, links or store scope | [Document store](references/document-store.md) |
-| File operations or optimistic saving | [Files](references/files.md) |
-| Search or document conversion | [Search and indexes](references/search-indexes.md) |
-| Upload, review or sensitivity rules | [Staging and import](references/staging-import.md) |
-| Store-owned settings | [Config documents](references/config-documents.md) |
-| Git integration | [Git](references/git.md) and [Git configuration](references/config-git.md) |
+| Paths, links or store scope | [Concepts](/docs/architecture/data/dcms-concept-catalog.md) and [paths, exclusions and configuration](/docs/solution-design/partitions/dcms/document-store.md) |
+| File operations or optimistic saving | [Files](/docs/solution-design/partitions/dcms/files.md) |
+| Search or document conversion | [Search and indexes](/docs/solution-design/partitions/dcms/search-indexes.md) |
+| Upload, review or sensitivity rules | [Staging and import](/docs/solution-design/partitions/dcms/staging-import.md) |
+| Store-owned settings | [Config documents](/docs/solution-design/partitions/dcms/config-documents.md) |
+| Git integration | [Git](/docs/solution-design/partitions/dcms/git.md) |
 
 Use `kiao-file-store-migrations` for a persisted format change that needs an upgrade. Use `file-actions` to change a provider action or its manifest.
