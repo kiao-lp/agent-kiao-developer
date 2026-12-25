@@ -5,14 +5,30 @@ description: Place, revise or review architecture and development documents and 
 
 # KIAO development documentation
 
-- This corpus covers technical reference and agent guidance. Human manuals have their own entry points. Base documentation and resource links resolve within the standalone distribution.
+Classify each passage with `repository-documentation-guidance`, then use the first
+matching row. A **container** is an independently deployable application or service.
+User manuals have their own entry points.
 
-- **Global** covers work on the repository or an assembly as a whole. **Container** covers one independently deployable application or service. Indexes can group topics by zone, component or functional set. Put container documentation under that container's entry point.
+| Technical reference | Location |
+| --- | --- |
+| Solution-independent architecture in any TOGAF domain, even for one container | `/docs/architecture/` |
+| Global design, including assembly and interactions between containers | `/docs/solution-design/` |
+| All documentation specific to one container, including local design and component guides | `<container>/docs/` at its root, without a `solution-design/` subfolder |
 
-- Share every nonconfidential rule, design or guide useful to work in at least two containers through the skill selected for that intervention. Package the authoritative text and required references with the skill. Keep other material in its context of origin. Classify passages individually in mixed documents.
+For example, define a Hybridflow task's lifecycle in architecture, describe the
+worker–store protocol in global design and document the database schema in
+`operation/hybridflow-store/docs/`. Link local topics from the container's `docs/README.md`.
 
-- Give each rule one working reference. Use a short `SKILL.md` with task triggers and link detailed files selectively. Keep indexes as entry points.
+## Skills
+
+Package nonconfidential procedures shared across containers in the relevant skill.
+Extract architecture and design from skill references into the locations above.
+In `SKILL.md`, state when to read each source. Use DCMS links rooted at the base
+repository for project documents and relative links for packaged files. Verify both
+from the installed skill.
 
 ## Principles, global constraints and decisions
 
-Use `code-adjacent-architecture` for the three registers and extended MADR 4.0.0. Link register indexes from the owning architecture or design index. Give each global constraint a short statement and link to its working references. Keep each ADR in its context of origin. Link from **Decision Outcome** to the working reference or to the global constraint the accepted choice establishes. Keep replaced decisions and succession links. Apply the ADR threshold when recording a new choice.
+Use `code-adjacent-architecture` for the three registers and extended MADR 4.0.0.
+Keep base ADRs, including container decisions, in `/docs/architecture/decisions/`.
+Link **Decision Outcome** to the applicable constraint or working reference.
