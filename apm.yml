@@ -1,7 +1,10 @@
 dependencies:
     apm:
         - git: https://github.com/kiao-lp/agent-developer.git
-          ref: v1.8.0
+          ref: v1.8.1
+        - alias: dashboard-plugin
+          git: https://github.com/kiao-lp/skill-dashboard-plugin.git
+          ref: v1.0.1
 description: Develops KIAO and maintains its repository documentation and agentic resources.
 name: agent-kiao-developer
 targets:

@@ -13,7 +13,7 @@ For agent resources, install the exact draft or publication in a clean checkout 
 
 For new branches, error handling or uncertain test reach, inspect the **changed production code** from the base checkout with `npm run coverage -- --diff --uncovered`. Use `--base REV` for committed work, `--component worker.runner` or `--file PATH` to narrow the scope. Each command runs the owning suites without starting KIAO. Add `--read` to query a matching full measurement without rerunning tests, and use `npm run --silent coverage -- --read --diff --json` for structured output.
 
-Inspect missing and skipped results before interpreting the percentages. Go reports whole blocks. Check that assertions exercise the expected behaviour and add useful cases, then rerun the relevant tests. Use `npm run metrics` for a complete Architecture evaluation. See `bin/architecture/README.md` in the base checkout for scope and report paths.
+Inspect missing and skipped results before interpreting the percentages. Go reports whole blocks. Check that assertions exercise the expected behaviour and add useful cases, then rerun the relevant tests. Use `npm run metrics` for a complete Architecture evaluation. See [coverage instructions](/bin/architecture/README.md#test-coverage) in the base checkout for scope and report paths.
 
 ## Launch the throwaway stack
 
@@ -48,7 +48,7 @@ KIAO_WORKER_HYBRIDFLOW_URL=… KIAO_WORKER_HYBRIDFLOW_TOKEN=… \
   bash bin/start-env.sh
 ```
 
-Run one of your own for that — `operation/hybridflow-store/README.md` has the
+Run one of your own for that — [the store test guide](/operation/hybridflow-store/docs/README.md#tests) has the
 two commands, a throwaway postgres container and `go run .`. **Do not point it
 at the production service**: the boards there are the real ones, one list for
 every environment, and a verification run would be writing to them.
